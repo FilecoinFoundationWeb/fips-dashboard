@@ -54,7 +54,13 @@ query($owner: String!, $name: String!) {
 # upgrade's proposed scope must be in Last Call (or further) by this date.
 # Update when a new upgrade's lock is agreed.
 SCOPE_LOCK = {
-    30: ('2026-11-25', 'Core Devs #96'),
+    30: ('2026-11-27', 'set at Core Devs #96'),
+}
+
+# The upgrade's scope cutoff / code freeze. In-scope FIPs need their review done
+# (Last Call over, ready for Accepted) by this date or they are deferred.
+SCOPE_CUTOFF = {
+    30: ('2026-12-11', 'scope cutoff and code freeze'),
 }
 
 

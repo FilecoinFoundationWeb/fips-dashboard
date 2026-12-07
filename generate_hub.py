@@ -770,7 +770,7 @@ TRACK = {  # key: (pill class, label)
 }
 
 
-def scope_track(row, ctx, now, lock):
+def scope_track(row, ctx, now, lock, cutoff=None):
     """Where an in-scope item stands against the scope lock, from the FIPs repo itself.
 
     Accepted/Final = done; in Last Call = in progress; anything else is at risk
@@ -794,7 +794,13 @@ def scope_track(row, ctx, now, lock):
         return 'done', status, f'FIP is {status}.'
     if status == 'Last Call':
         w = next((w for w in ctx['open_lc'] if w['number'] == n), None)
-        end = f' Review ends {fmt_date(w["end"])}{" (est.)" if w["estimated_end"] else ""}.' if w else ''
+        est = ' (est.)' if w and w['estimated_end'] else ''
+        if w and w['end'] < now:
+            return 'progress', 'In Last Call', f'Review ended {fmt_date(w["end"])}{est}; ready to move to Accepted.'
+        if w and cutoff and w['end'] > cutoff:
+            return 'risk', 'In Last Call', (f'Review ends {fmt_date(w["end"])}{est}, after the {fmt_date(cutoff)} cutoff; '
+                                            'needs to be Accepted by then or it is deferred.')
+        end = f' Review ends {fmt_date(w["end"])}{est}.' if w else ''
         return 'progress', 'In Last Call', 'In Last Call.' + end
     lock_txt = fmt_date(lock) if lock else 'the scope lock'
     late = lock and now.date() > lock.date()
@@ -822,6 +828,8 @@ def scope_tracker_html(p, ctx, now):
         return '', {}
     lock_date, lock_where = sp.SCOPE_LOCK.get(p['nv'], (None, None))
     lock = datetime.fromisoformat(lock_date).replace(tzinfo=timezone.utc) if lock_date else None
+    cut_date, cut_what = sp.SCOPE_CUTOFF.get(p['nv'], (None, None))
+    cutoff = datetime.fromisoformat(cut_date).replace(tzinfo=timezone.utc) if cut_date else None
     tracked = {}
     body = []
     # A planning row can still say FIP-XXXX after its draft is merged and numbered,
@@ -833,7 +841,7 @@ def scope_tracker_html(p, ctx, now):
             num = by_title.get(sp._norm_title(re.sub(r'\(.*?\)', '', r['name'])))
             if num:
                 r = dict(r, fip=num, name=re.sub(r'^\s*FIP-?X+', 'FIP-' + num, r['name'], flags=re.I))
-        key, state, need = scope_track(r, ctx, now, lock)
+        key, state, need = scope_track(r, ctx, now, lock, cutoff)
         tracked[id(orig)] = key
         cls, label = TRACK[key]
         name = esc(r['name'])
@@ -849,15 +857,19 @@ def scope_tracker_html(p, ctx, now):
     for k in tracked.values():
         counts[k] = counts.get(k, 0) + 1
     on_track = counts.get('done', 0) + counts.get('progress', 0)
-    if lock:
-        days = (lock.date() - now.date()).days
-        when = ('today' if days == 0 else f'in {days} day{"s" if days != 1 else ""}' if days > 0
+    def rel(d):
+        days = (d.date() - now.date()).days
+        return ('today' if days == 0 else f'in {days} day{"s" if days != 1 else ""}' if days > 0
                 else f'{-days} day{"s" if days != -1 else ""} ago')
-        lock_line = (f'<strong>Scope lock: {fmt_date(lock)}</strong> ({when}{", " + esc(lock_where) if lock_where else ""}). '
+    if lock:
+        lock_line = (f'<strong>Scope lock: {fmt_date(lock)}</strong> ({rel(lock)}{", " + esc(lock_where) if lock_where else ""}). '
                      'Anything in scope must be in Last Call by then.')
     else:
         lock_line = 'No scope-lock date recorded yet.'
-    summary = (f'{on_track} of {len(rows)} in Last Call or Accepted'
+    if cutoff:
+        lock_line += (f' <strong>{esc(cut_what[:1].upper() + cut_what[1:])}: {fmt_date(cutoff)}</strong> ({rel(cutoff)}). '
+                      'In-scope FIPs not through review by then are deferred.')
+    summary = (f'{on_track} of {len(rows)} on track'
                + (f' · {counts["risk"]} at risk' if counts.get('risk') else '')
                + (f' · {counts["missed"]} missed the lock' if counts.get('missed') else ''))
     html = (f'<h3 class="sub-h">In scope: tracking to the scope lock</h3>'
@@ -865,7 +877,8 @@ def scope_tracker_html(p, ctx, now):
             '<div class="table-scroll"><table class="data"><thead><tr><th>Track</th><th>In scope</th>'
             '<th>FIPs repo</th><th>What\'s needed</th></tr></thead><tbody>' + ''.join(body) + '</tbody></table></div>'
             '<p class="note">Track comes from each FIP\'s status in the FIPs repo: Accepted = done, in Last Call = in progress, '
-            'anything earlier = at risk until the scope lock. "In scope" follows the planning discussion.</p>')
+            'anything earlier = at risk until the scope lock. A Last Call that ends after the cutoff is at risk too. '
+            '"In scope" follows the planning discussion.</p>')
     return html, tracked
 
 

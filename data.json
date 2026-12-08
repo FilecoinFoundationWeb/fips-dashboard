@@ -1,6 +1,6 @@
 {
  "about": "Filecoin FIPs and network upgrades from the public records in filecoin-project/FIPs and filecoin-project/core-devs, plus FRCs (standards that share the FIP numbering). Unofficial; the repos are the authority. \"mentions\" lists groups the FIP text mentions, not an impact assessment.",
- "generated_at": "2026-12-07T13:52:49Z",
+ "generated_at": "2026-12-08T01:41:58Z",
  "site": "https://filecoinfoundationweb.github.io/fips-dashboard/",
  "fips": [
   {
@@ -3973,8 +3973,8 @@
   {
    "number": "0122",
    "title": "Size the miner actor's reward-derived charges (faults) by the consensus weight",
-   "status": "Last Call",
-   "file_status": "Last Call",
+   "status": "Accepted",
+   "file_status": "Accepted",
    "type": "Technical (Core)",
    "category": "Core",
    "authors": "Luca Nizzardo (@lucaniz), Irene Giacomelli (@irenegia)",
@@ -3982,7 +3982,7 @@
    "discussions": [
     "https://github.com/filecoin-project/FIPs/discussions/1302"
    ],
-   "status_since": "2026-11-22T23:53:21Z",
+   "status_since": "2026-12-08T01:25:07Z",
    "history": [
     {
      "status": "Draft",
@@ -3993,13 +3993,14 @@
      "status": "Last Call",
      "since": "2026-11-22T23:53:21Z",
      "commit": "ac7971b7d637bbfde849e560a33b0087cd4f6d7e"
+    },
+    {
+     "status": "Accepted",
+     "since": "2026-12-08T01:25:07Z",
+     "commit": "beff0e4b34d76e16be462af8edad116e35cbc8a2"
     }
    ],
-   "last_call": {
-    "start": "2026-11-22T23:53:21Z",
-    "end": "2026-12-06T23:53:21Z",
-    "estimated_end": true
-   },
+   "last_call": null,
    "network_upgrade": null,
    "mentions": [
     "Storage providers",

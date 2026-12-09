@@ -60,7 +60,7 @@ SCOPE_LOCK = {
 # The upgrade's scope cutoff / code freeze. In-scope FIPs need their review done
 # (Last Call over, ready for Accepted) by this date or they are deferred.
 SCOPE_CUTOFF = {
-    30: ('2026-12-11', 'scope cutoff and code freeze'),
+    30: ('2026-12-15', 'scope cutoff and actor code freeze'),  # moved from Dec 11 (implementers' call, Dec 1)
 }
 
 

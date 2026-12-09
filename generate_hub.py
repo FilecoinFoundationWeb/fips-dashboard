@@ -797,7 +797,7 @@ def scope_track(row, ctx, now, lock, cutoff=None):
         est = ' (est.)' if w and w['estimated_end'] else ''
         if w and w['end'] < now:
             return 'progress', 'In Last Call', f'Review ended {fmt_date(w["end"])}{est}; ready to move to Accepted.'
-        if w and cutoff and w['end'] > cutoff:
+        if w and cutoff and w['end'].date() > cutoff.date():
             return 'risk', 'In Last Call', (f'Review ends {fmt_date(w["end"])}{est}, after the {fmt_date(cutoff)} cutoff; '
                                             'needs to be Accepted by then or it is deferred.')
         end = f' Review ends {fmt_date(w["end"])}{est}.' if w else ''

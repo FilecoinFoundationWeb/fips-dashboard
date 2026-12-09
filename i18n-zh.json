@@ -1267,6 +1267,10 @@
    "范围截止与代码冻结：{1}"
   ],
   [
+   "^Scope cutoff and actor code freeze: (.+)$",
+   "范围截止与 actor 代码冻结：{1}"
+  ],
+  [
    "^\\((in \\d+ days?|today|\\d+ days? ago)\\)\\. In-scope FIPs not through review by then are deferred\\. (.+)\\.$",
    "（{1}）。届时未完成评审的范围内 FIP 将被推迟。{2}。"
   ],

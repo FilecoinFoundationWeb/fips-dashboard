@@ -1,6 +1,6 @@
 {
  "about": "Filecoin FIPs and network upgrades from the public records in filecoin-project/FIPs and filecoin-project/core-devs, plus FRCs (standards that share the FIP numbering). Unofficial; the repos are the authority. \"mentions\" lists groups the FIP text mentions, not an impact assessment.",
- "generated_at": "2026-12-09T20:24:02Z",
+ "generated_at": "2026-12-10T13:58:28Z",
  "site": "https://filecoinfoundationweb.github.io/fips-dashboard/",
  "fips": [
   {
@@ -3933,8 +3933,8 @@
   {
    "number": "0121",
    "title": "Remove the Fil+ Actors (f06, f07, f080)",
-   "status": "Last Call",
-   "file_status": "Last Call",
+   "status": "Accepted",
+   "file_status": "Accepted",
    "type": "Technical",
    "category": "Core",
    "authors": "Rod Vagg (@rvagg)",
@@ -3942,7 +3942,7 @@
    "discussions": [
     "https://github.com/filecoin-project/FIPs/discussions/1300"
    ],
-   "status_since": "2026-11-24T04:11:44Z",
+   "status_since": "2026-12-09T20:52:57Z",
    "history": [
     {
      "status": "Draft",
@@ -3953,13 +3953,14 @@
      "status": "Last Call",
      "since": "2026-11-24T04:11:44Z",
      "commit": "929ffbf66f9a46f89b6ba7a9e15aa5b7c8e46d98"
+    },
+    {
+     "status": "Accepted",
+     "since": "2026-12-09T20:52:57Z",
+     "commit": "27ba159cf33cc6a2a410c6eb31adfba0d1286dcc"
     }
    ],
-   "last_call": {
-    "start": "2026-11-24T04:11:44Z",
-    "end": "2026-12-08T04:11:44Z",
-    "estimated_end": true
-   },
+   "last_call": null,
    "network_upgrade": null,
    "mentions": [
     "Storage providers",

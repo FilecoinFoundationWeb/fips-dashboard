@@ -241,7 +241,7 @@
   },
   "2026-12": {
    "artifacts": 0.6,
-   "core_devs": 0.0,
+   "core_devs": null,
    "comms": 0.778,
    "github": 0.278
   }

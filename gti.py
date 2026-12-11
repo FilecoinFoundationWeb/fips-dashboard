@@ -92,19 +92,24 @@ def _breakdown(months, cats, details):
         if not d or 'points' not in d:
             continue
         pts = d['points']
+        ex = d.get('excluded') or {}
         maxes = {c['id']: c.get('max') for c in cats}
         if any(not maxes[c['id']] or c['id'] not in pts for c in cats):
             continue
-        tags = ' · '.join(f'{esc(c["short"])} {pts[c["id"]]}/{maxes[c["id"]]}' for c in cats)
-        formula = ' + '.join(f'{c["weight"]:.2f}×({pts[c["id"]]}/{maxes[c["id"]]})' for c in cats)
+        inc = [c for c in cats if c['id'] not in ex]
+        tags = ' · '.join(f'{esc(c["short"])} ' + ('excluded' if c['id'] in ex else f'{pts[c["id"]]}/{maxes[c["id"]]}') for c in cats)
+        formula = ' + '.join(f'{c["weight"]:.2f}×({pts[c["id"]]}/{maxes[c["id"]]})' for c in inc)
+        if ex:
+            formula = f'({formula}) ÷ {sum(c["weight"] for c in inc):.2f}'
         meeting = d.get('meeting', {})
         meet = _text(meeting.get('html', '') if isinstance(meeting, dict) else meeting)
         issue = re.search(r'core-devs/issues/(\d+)', meeting.get('html', '') if isinstance(meeting, dict) else '')
         meet_html = meet + (f' · <a href="https://github.com/filecoin-project/core-devs/issues/{issue.group(1)}" '
                             f'target="_blank" rel="noopener">issue #{issue.group(1)}</a>' if issue else '')
         notes = ''.join(
-            f'<li><strong style="color:{esc(c["color"])}">{esc(c["short"])}</strong> {pts[c["id"]]}/{maxes[c["id"]]}: '
-            f'{_text(d.get("notes", {}).get(c["id"], ""))}</li>' for c in cats)
+            f'<li><strong style="color:{esc(c["color"])}">{esc(c["short"])}</strong> '
+            + (f'excluded: {_text(ex[c["id"]])}' if c['id'] in ex
+               else f'{pts[c["id"]]}/{maxes[c["id"]]}: {_text(d.get("notes", {}).get(c["id"], ""))}') + '</li>' for c in cats)
         when = _month(m['month']) + (' (to date)' if d.get('partial') else '')
         out.append(f'<details class="call-notes compact"><summary>{esc(when)} — {_pct(m["index"])} '
                    f'<span class="hint" style="font-weight:400">({tags})</span></summary>'
@@ -122,7 +127,12 @@ def _month(key, fmt='%b %Y'):
 
 
 def _pct(x):
-    return f'{x * 100:.1f}%'
+    return '—' if x is None else f'{x * 100:.1f}%'
+
+
+def _avg(vals):
+    vals = [v for v in vals if v is not None]
+    return sum(vals) / len(vals) if vals else None
 
 
 def _chart(months, cats):
@@ -137,14 +147,24 @@ def _chart(months, cats):
         f'<line x1="{left}" x2="{w - right}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="var(--border)"/>'
         f'<text x="{left - 8}" y="{y(v) + 4:.1f}" text-anchor="end" font-size="11" fill="var(--muted)">{int(v * 100)}%</text>'
         for v in (0, .25, .5, .75, 1))
+    step = max(1, -(-n // 12))  # at most about 12 month labels on the axis
     ticks = ''.join(
         f'<text x="{x(i):.1f}" y="{h - 12}" text-anchor="middle" font-size="11" fill="var(--muted)">{esc(_month(m["month"], "%b %y"))}</text>'
-        for i, m in enumerate(months))
+        for i, m in enumerate(months) if i % step == 0 or i == n - 1)
 
     def line(vals, color, width, dash=''):
-        pts = ' '.join(f'{x(i):.1f},{y(v):.1f}' for i, v in enumerate(vals))
+        # A None (category excluded that month) breaks the line into separate runs.
         d = f' stroke-dasharray="{dash}"' if dash else ''
-        return f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="{width}"{d} stroke-linejoin="round"/>'
+        runs, run = [], []
+        for i, v in enumerate(vals):
+            if v is None:
+                runs.append(run)
+                run = []
+            else:
+                run.append(f'{x(i):.1f},{y(v):.1f}')
+        runs.append(run)
+        return ''.join(f'<polyline points="{" ".join(r)}" fill="none" stroke="{color}" stroke-width="{width}"{d} stroke-linejoin="round"/>'
+                       for r in runs if len(r) > 1)
 
     lines = ''.join(line([m['scores'][c['id']] for m in months], c['color'], 1.5, '4 3') for c in cats)
     idx = [m['index'] for m in months]
@@ -160,9 +180,12 @@ def gti_page(page):
     data, source = load_scores()
     cats = data['CATEGORIES']
     weights = {c['id']: c['weight'] for c in cats}
-    # Same rounding as the source site: ratios to 3 places, then the weighted sum.
-    months = [{'month': k, 'scores': v, 'index': round(sum(round(v[c], 3) * weights[c] for c in v), 3)}
-              for k, v in sorted(data['MONTHLY_SCORES'].items())]
+    # Same rounding as the source site: ratios to 3 places, then the weighted sum. A None
+    # score means the category was excluded that month; the other weights are rescaled.
+    def index(v):
+        inc = [c for c in v if v[c] is not None]
+        return round(sum(round(v[c], 3) * weights[c] for c in inc) / sum(weights[c] for c in inc), 3)
+    months = [{'month': k, 'scores': v, 'index': index(v)} for k, v in sorted(data['MONTHLY_SCORES'].items())]
     details = load_months()
     latest = months[-1]
     prev = months[-2] if len(months) > 1 else None
@@ -201,7 +224,7 @@ def gti_page(page):
         f'<tr><td><span style="color:{esc(c["color"])};font-weight:700">&#9632;</span> {esc(c["name"])}</td>'
         f'<td>{int(round(c["weight"] * 100))}%</td>'
         f'<td>{"<br>".join(esc(x) for x in c.get("metrics", []))}</td>'
-        f'<td>{esc(c.get("denominator", ""))}</td><td>{_pct(latest["scores"][c["id"]])}</td></tr>' for c in cats)
+        f'<td>{esc(c.get("denominator", ""))}</td><td>{_pct(latest["scores"][c["id"]]) if latest["scores"][c["id"]] is not None else "excluded"}</td></tr>' for c in cats)
     categories = ('<section class="card" id="categories"><div class="card-head"><h2>Categories and weights</h2>'
                   f'<span class="hint">Latest column is {esc(_month(latest["month"]))}.</span></div>'
                   '<div class="card-body"><div class="table-scroll"><table class="data"><thead><tr>'
@@ -213,12 +236,12 @@ def gti_page(page):
         f'<tr><td>{esc(_month(m["month"]))}</td>' + ''.join(f'<td>{_pct(m["scores"][c["id"]])}</td>' for c in cats)
         + f'<td><strong>{_pct(m["index"])}</strong></td></tr>' for m in reversed(months))
     monthly = ('<section class="card" id="monthly"><div class="card-head"><h2>Monthly scores</h2>'
-               '<span class="hint">Each category is the share of its points earned that month; the index is the weighted sum.</span></div>'
+               '<span class="hint">Each category is the share of its points earned that month; the index is the weighted sum. A dash means the category was excluded that month (for example no Core Devs call over the holidays) and the other weights are rescaled.</span></div>'
                f'<div class="card-body"><div class="table-scroll"><table class="data"><thead><tr><th>Month</th>{head}<th>Index</th></tr></thead>'
                f'<tbody>{mrows}</tbody></table></div></div></section>')
 
     qrows = ''.join(
-        f'<tr><td>{esc(q)}</td>' + ''.join(f'<td>{_pct(sum(m["scores"][c["id"]] for m in ms) / len(ms))}</td>' for c in cats)
+        f'<tr><td>{esc(q)}</td>' + ''.join(f'<td>{_pct(_avg([m["scores"][c["id"]] for m in ms]))}</td>' for c in cats)
         + f'<td><strong>{_pct(sum(m["index"] for m in ms) / len(ms))}</strong></td><td>{len(ms)}</td></tr>'
         for q, ms in reversed(list(quarters.items())))
     quarterly = ('<section class="card" id="quarterly"><div class="card-head"><h2>Quarterly averages</h2></div>'

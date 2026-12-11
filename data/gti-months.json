@@ -508,14 +508,17 @@
   },
   "partial": "scored through Dec 11, 2026",
   "meeting": {
-   "html": "📅 No meeting yet this month — scored through Dec 11 (recordings for #92–#96 added to the core-devs README on Filecoin/IPFS Dec 9)",
+   "html": "📅 No Core Devs call scheduled in December (holidays) — Core Devs excluded from this month; scored through Dec 11 (recordings for #92–#96 added to the core-devs README on Filecoin/IPFS Dec 9)",
    "muted": true
   },
   "notes": {
    "artifacts": "FIP editor list updates (#1326, #1328) and agent context doc (#1323) (cap 2); no new FIP Discussions or upgrade-thread posts; decision log: FIP-0124 Last Call, FIP-0122 Accepted, FIP-0121 Accepted + retired actors noted (cap 4)",
-   "core_devs": "No December call or agenda yet → 0 on all three sub-metrics so far",
+   "core_devs": "No call scheduled over the holidays → excluded rather than scored 0",
    "comms": "4 core-devs README updates on GitHub (meeting log, IPFS recording links for #92–#96); FIP one-pagers on Slack for FIPs 0122, 0121 and 0123 (cap 3)",
    "github": "0 issue updates; 2 PR review comments; 3 FIP transitions (FIP-0124 Last Call, FIP-0122 and FIP-0121 Accepted)"
+  },
+  "excluded": {
+   "core_devs": "No Core Devs call scheduled in December (holidays)"
   }
  }
 }

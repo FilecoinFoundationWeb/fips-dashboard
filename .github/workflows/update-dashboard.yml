@@ -72,8 +72,6 @@ jobs:
           git add editors.html
           # Unlisted Governance Transparency Index (reached by typing "gti" in the search box)
           git add gti.html
-          # Unlisted Service Orchestrator page (reached by typing "gtm" in the search box)
-          git add gtm.html
           if [ -d og ]; then git add -A og; fi
           if ! git diff --staged --quiet; then
             git commit -m "Auto-update dashboard $(date +'%Y-%m-%d %H:%M:%S')"

@@ -25,7 +25,6 @@ import fip_pages
 import frc_pages
 import editors
 import gti
-import gtm
 import extras
 from fip_utils import html_escape as esc
 from theme import page
@@ -1062,8 +1061,7 @@ def main():
                      ('implementers.html', implementers_page),
                      ('network-upgrades.html', upgrades_page),
                      ('editors.html', lambda c: editors.editors_page(c, page, fip_a, fmt_date)),
-                     ('gti.html', lambda _ctx: gti.gti_page(page)),
-                     ('gtm.html', lambda _ctx: gtm.gtm_page(page))):
+                     ('gti.html', lambda _ctx: gti.gti_page(page))):
         with open(name, 'w', encoding='utf-8') as f:
             f.write(fn(ctx))
         print(f'Generated {name}')

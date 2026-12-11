@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gti.html: an unlisted view of the Governance Team Performance Index (GTI).
+"""gti.html: an unlisted view of the Governance Transparency Index (GTI).
 
 Not in the nav, footer or sitemap, and marked noindex. The header search
 offers it only when someone types "gti". The scores come from
@@ -148,7 +148,7 @@ def _breakdown(months, cats, details):
     if not out:
         return ''
     return ('<section class="card" id="math"><div class="card-head"><h2>Check the math</h2>'
-            '<span class="hint">Every point is a public item; open a month to see and follow the links. Duties show ✓ (done) or ✗ (missed).</span></div>'
+            '<span class="hint">Every point is a public item; open a month to see and follow the links. Each check is marked ✓ met, ~ partly met or ✗ missed.</span></div>'
             f'<div class="card-body">{"".join(out)}</div></section>')
 
 
@@ -240,11 +240,12 @@ def gti_page(page):
         f'<div class="stat"><div class="label">{esc(lbl)}</div><div class="value">{esc(v)}</div></div>' for lbl, v in counts) + '</section>'
 
     intro = ('<section class="card"><div class="card-body" style="padding-top:18px">'
-             '<p>The Governance Team Performance Index grades the Filecoin Foundation governance team on its own duties each month: '
-             'stewarding FIPs through Last Call and acceptance, running the Core Devs cycle, coordinating network upgrades, and keeping the '
-             'community informed through announcements and repo upkeep. Only work done by the team counts, so activity it doesn\'t own '
-             '(writing FIPs, reviewing code, shipping releases) neither adds nor subtracts. Duties score the share of what was due, with full '
-             'marks when nothing was due; activity is counted up to a cap. Every point is a linked public item, so each score can be checked. '
+             '<p>The Governance Transparency Index scores how effectively Filecoin governance is run and shown in public each month, in four '
+             'weighted categories: governance artifacts, Core Devs transparency, communications and GitHub activity. Every sub-metric measures '
+             'timeliness, cadence, coverage or responsiveness rather than volume: decisions recorded correctly within a week, Core Devs held '
+             'monthly with an early agenda and prompt notes, an update every week and an announcement for every decision, and new FIP PRs and '
+             'Discussions answered within a week. More posts or PRs don\'t raise a score on their own. Each month&rsquo;s breakdown marks every check '
+             '✓ met, ~ partly met or ✗ missed, with links, and the method lists what would raise each sub-metric. '
              f'Data, method and the team list come from <a href="{REPO_URL}" target="_blank" rel="noopener">{esc(REPO)}</a>.</p>'
              '<p class="note">This page is unlisted: it isn\'t in the menu and search engines are asked not to index it. '
              'Find it again by typing <strong>gti</strong> in the search box. Anyone with the link can still open it.'
@@ -290,7 +291,7 @@ def gti_page(page):
               'This page picks up the change on its next rebuild (every 6 hours).</p></div></section>')
 
     body = '\n'.join(x for x in [stats, intro, chart, categories, monthly, quarterly, _breakdown(months, cats, details), update] if x)
-    return page(title='Governance Team Performance Index',
-                description='Monthly scores for the Filecoin Foundation governance team, graded on its own duties.',
-                current='gti', subtitle='How well the governance team carries out its duties, scored monthly.',
+    return page(title='Governance Transparency Index',
+                description='Monthly scores for how effectively Filecoin governance is run and shown in public.',
+                current='gti', subtitle='How effectively Filecoin governance is run and shown in public, scored monthly.',
                 body_html=body, path='gti.html', noindex=True)

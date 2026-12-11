@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gti.html: an unlisted view of the Governance Transparency & Engagement Index.
+"""gti.html: an unlisted view of the Governance Team Performance Index (GTI).
 
 Not in the nav, footer or sitemap, and marked noindex. The header search
 offers it only when someone types "gti". The scores come from
@@ -96,8 +96,9 @@ def _items(d, cat, subs):
         if c != cat:
             continue
         its = d['items'].get(key, [])
-        found = f' ({len(its)} found)' if len(its) > cap else ''
-        head = f'{esc(name)}: {min(len(its), cap)}/{cap}{found}'
+        pts = (d.get('sub') or {}).get(key, min(len(its), cap))
+        found = f' ({len(its)} found)' if len(its) > cap and pts == cap and not str(its[0].get('title', ''))[:1] in '✓✗' else ''
+        head = f'{esc(name)}: {pts}/{cap}{found}'
         if not its:
             rows.append(f'<li class="note">{head}</li>')
             continue
@@ -142,12 +143,12 @@ def _breakdown(months, cats, details):
         out.append(f'<details class="call-notes compact"><summary>{esc(when)} — {_pct(m["index"])} '
                    f'<span class="hint" style="font-weight:400">({tags})</span></summary>'
                    f'<div class="note-group"><p class="note">Index = {formula} = {_pct(m["index"])}</p>'
-                   f'<p class="note">{meet_html}' + (f' · {int(d["participants"])} people active in FIPs PRs, reviews and Discussions' if isinstance(d.get('participants'), int) else '')
+                   f'<p class="note">{meet_html}' + (f' · {int(d["participants"])} people active in FIPs PRs, reviews and Discussions (context, not scored)' if isinstance(d.get('participants'), int) else '')
                    + f'</p><ul>{notes}</ul></div></details>')
     if not out:
         return ''
     return ('<section class="card" id="math"><div class="card-head"><h2>Check the math</h2>'
-            '<span class="hint">Every point is a public item; open a month to see and follow the links.</span></div>'
+            '<span class="hint">Every point is a public item; open a month to see and follow the links. Duties show ✓ (done) or ✗ (missed).</span></div>'
             f'<div class="card-body">{"".join(out)}</div></section>')
 
 
@@ -239,11 +240,12 @@ def gti_page(page):
         f'<div class="stat"><div class="label">{esc(lbl)}</div><div class="value">{esc(v)}</div></div>' for lbl, v in counts) + '</section>'
 
     intro = ('<section class="card"><div class="card-body" style="padding-top:18px">'
-             '<p>The Governance Transparency Index scores how openly Filecoin governance work is carried out and documented each month: '
-             'whether proposals, decisions, Core Devs calls and network upgrades leave a public record people can follow. It covers four '
-             'weighted categories (governance artifacts, Core Devs transparency, communications and GitHub activity), and every point is '
-             'one linked public item, so each score can be checked. It measures process transparency, not whether individual decisions were right. '
-             f'Data and method come from <a href="{REPO_URL}" target="_blank" rel="noopener">{esc(REPO)}</a>.</p>'
+             '<p>The Governance Team Performance Index grades the Filecoin Foundation governance team on its own duties each month: '
+             'stewarding FIPs through Last Call and acceptance, running the Core Devs cycle, coordinating network upgrades, and keeping the '
+             'community informed through announcements and repo upkeep. Only work done by the team counts, so activity it doesn\'t own '
+             '(writing FIPs, reviewing code, shipping releases) neither adds nor subtracts. Duties score the share of what was due, with full '
+             'marks when nothing was due; activity is counted up to a cap. Every point is a linked public item, so each score can be checked. '
+             f'Data, method and the team list come from <a href="{REPO_URL}" target="_blank" rel="noopener">{esc(REPO)}</a>.</p>'
              '<p class="note">This page is unlisted: it isn\'t in the menu and search engines are asked not to index it. '
              'Find it again by typing <strong>gti</strong> in the search box. Anyone with the link can still open it.'
              + (' Scores shown are the bundled copy, because the source repository could not be read during this build.' if source != 'live' else '')
@@ -269,7 +271,7 @@ def gti_page(page):
         f'<tr><td>{esc(_month(m["month"]))}</td>' + ''.join(f'<td>{_pct(m["scores"][c["id"]])}</td>' for c in cats)
         + f'<td><strong>{_pct(m["index"])}</strong></td></tr>' for m in reversed(months))
     monthly = ('<section class="card" id="monthly"><div class="card-head"><h2>Monthly scores</h2>'
-               '<span class="hint">Each category is the share of its points earned that month; the index is the weighted sum. A dash means the category was excluded that month (for example no Core Devs call over the holidays) and the other weights are rescaled.</span></div>'
+               '<span class="hint">Each category is the share of its points earned that month; the index is the weighted sum. A dash means the category was excluded that month (a cancelled Core Devs call) and the other weights are rescaled.</span></div>'
                f'<div class="card-body"><div class="table-scroll"><table class="data"><thead><tr><th>Month</th>{head}<th>Index</th></tr></thead>'
                f'<tbody>{mrows}</tbody></table></div></div></section>')
 
@@ -282,13 +284,13 @@ def gti_page(page):
                  f'<tbody>{qrows}</tbody></table></div></div></section>')
 
     update = ('<section class="card" id="update"><div class="card-head"><h2>Adding a month</h2></div><div class="card-body">'
-              f'<p>Add the month to <a href="{REPO_URL}/blob/master/data/months.json" target="_blank" rel="noopener">data/months.json</a> '
-              '(points per category, the Core Devs meeting and a short evidence note for each category), run '
-              '<code>python3 generate_governance_index.py</code> to refresh <code>MONTHLY_SCORES</code>, and commit both. '
+              f'<p>In <a href="{REPO_URL}" target="_blank" rel="noopener">{esc(REPO)}</a>, run <code>python3 collect.py</code>, add the team\'s '
+              'new Slack posts, blog posts, Implementers calls and any cancelled calls to <code>data/manual.json</code>, then run '
+              '<code>python3 generate_governance_index.py</code> and commit. '
               'This page picks up the change on its next rebuild (every 6 hours).</p></div></section>')
 
     body = '\n'.join(x for x in [stats, intro, chart, categories, monthly, quarterly, _breakdown(months, cats, details), update] if x)
-    return page(title='Governance Transparency Index',
-                description='Monthly Filecoin governance transparency and engagement scores.',
-                current='gti', subtitle='How openly and consistently Filecoin governance is run, scored monthly.',
+    return page(title='Governance Team Performance Index',
+                description='Monthly scores for the Filecoin Foundation governance team, graded on its own duties.',
+                current='gti', subtitle='How well the governance team carries out its duties, scored monthly.',
                 body_html=body, path='gti.html', noindex=True)

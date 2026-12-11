@@ -1,249 +1,249 @@
 {
  "CATEGORIES": [
   {
-   "id": "artifacts",
-   "name": "Published Governance Artifacts",
-   "short": "Artifacts",
-   "label": "Artifacts",
-   "weight": 0.25,
-   "max": 10,
+   "id": "fip_process",
+   "name": "FIP Process Stewardship",
+   "short": "FIP process",
+   "label": "FIPs",
+   "weight": 0.3,
+   "max": 9,
    "color": "#0891b2",
-   "description": "Charter/governance doc updates, GH announcements, FIP decision log updates.",
-   "denominator": "10 points (2 + 4 + 4)",
+   "description": "Announcing FIPs that enter Last Call or are accepted, processing status changes on GitHub, and working FIP PRs and Discussions.",
+   "denominator": "9 points (3 + 3 + 3)",
    "metrics": [
-    "Charter & governance doc updates (cap 2)",
-    "GitHub announcement posts (cap 4)",
-    "FIP decision log / status updates (cap 4)"
+    "Last Call and Accepted FIPs announced by the team (3, share of those due)",
+    "FIP status PRs the team opened, approved or merged (3, share of those due)",
+    "FIP PRs and Discussions the team worked on (cap 3)"
    ]
   },
   {
    "id": "core_devs",
-   "name": "Core Devs Transparency",
+   "name": "Core Devs Cycle",
    "short": "Core Devs",
    "label": "Core Devs",
-   "weight": 0.25,
-   "max": 6,
-   "color": "#7c3aed",
-   "description": "Agenda published, meeting recording published (YouTube or danny.spesh.com), decisions documented.",
-   "denominator": "6 points (1 + 1 + 4)",
-   "metrics": [
-    "Agenda published (cap 1)",
-    "Meeting recording published publicly (cap 1)",
-    "Decisions & action items documented (cap 4)"
-   ]
-  },
-  {
-   "id": "comms",
-   "name": "Governance Communications",
-   "short": "Communications",
-   "label": "Comms",
-   "weight": 0.2,
-   "max": 9,
-   "color": "#ea580c",
-   "description": "Gov & network upgrade updates on GitHub, public blog posts and FIP explainers.",
-   "denominator": "9 points (6 + 3)",
-   "metrics": [
-    "Gov & network upgrade updates on GitHub (cap 6)",
-    "Public blog posts / FIP explainers on Slack (cap 3)"
-   ]
-  },
-  {
-   "id": "github",
-   "name": "GitHub Activity Index",
-   "short": "GitHub",
-   "label": "GitHub",
    "weight": 0.3,
-   "max": 18,
-   "color": "#059669",
-   "description": "Issue updates, PR review comments, FIP lifecycle transitions.",
-   "denominator": "18 points (6 + 6 + 6)",
+   "max": 5,
+   "color": "#7c3aed",
+   "description": "Running the monthly Core Devs call end to end: agenda, announcement, recording, notes and follow-up.",
+   "denominator": "5 points (1 each)",
    "metrics": [
-    "Issue updates — both repos (cap 6)",
-    "PR review comments (cap 6)",
-    "FIP lifecycle transitions (cap 6)"
+    "Agenda published on GitHub before the call (1)",
+    "Call announced in Slack before the call (1)",
+    "Recording published (1)",
+    "Notes published in core-devs (1)",
+    "Recap or follow-up posted after the call (1)"
+   ]
+  },
+  {
+   "id": "upgrades",
+   "name": "Network Upgrade Coordination",
+   "short": "Upgrades",
+   "label": "Upgrades",
+   "weight": 0.2,
+   "max": 4,
+   "color": "#ea580c",
+   "description": "Upgrade planning threads, scope and timeline posts, naming votes, release coordination with implementers and upgrade announcements.",
+   "denominator": "4 points (cap 4)",
+   "metrics": [
+    "Upgrade coordination posts on GitHub and Slack, Implementers calls and upgrade announcements (cap 4)"
+   ]
+  },
+  {
+   "id": "announcements",
+   "name": "Announcements and Repo Upkeep",
+   "short": "Announcements",
+   "label": "Announcements",
+   "weight": 0.2,
+   "max": 6,
+   "color": "#059669",
+   "description": "Governance announcements, weekly updates, working-group posts and blog posts, plus PRs, issues and commits that keep the FIPs and core-devs repos current.",
+   "denominator": "6 points (4 + 2)",
+   "metrics": [
+    "Governance announcements, weekly updates and blog posts (cap 4)",
+    "PRs, issues and commits in FIPs and core-devs (cap 2)"
    ]
   }
  ],
  "MONTHLY_SCORES": {
   "2024-07": {
-   "artifacts": 0.5,
-   "core_devs": 0.167,
-   "comms": 0.333,
-   "github": 0.444
+   "fip_process": 1.0,
+   "core_devs": 0.8,
+   "upgrades": 0.25,
+   "announcements": 0.5
   },
   "2024-08": {
-   "artifacts": 0.9,
+   "fip_process": 1.0,
    "core_devs": 1.0,
-   "comms": 0.556,
-   "github": 0.889
+   "upgrades": 1.0,
+   "announcements": 1.0
   },
   "2024-09": {
-   "artifacts": 0.9,
+   "fip_process": 0.667,
    "core_devs": 1.0,
-   "comms": 0.556,
-   "github": 0.889
+   "upgrades": 0.5,
+   "announcements": 0.667
   },
   "2024-10": {
-   "artifacts": 0.4,
-   "core_devs": 0.0,
-   "comms": 0.778,
-   "github": 0.444
+   "fip_process": 0.778,
+   "core_devs": 1.0,
+   "upgrades": 1.0,
+   "announcements": 0.167
   },
   "2024-11": {
-   "artifacts": 0.7,
+   "fip_process": 0.889,
    "core_devs": 1.0,
-   "comms": 0.889,
-   "github": 0.611
+   "upgrades": 0.5,
+   "announcements": 0.833
   },
   "2024-12": {
-   "artifacts": 1.0,
-   "core_devs": 1.0,
-   "comms": 0.333,
-   "github": 0.778
+   "fip_process": 0.667,
+   "core_devs": 0.8,
+   "upgrades": 0.75,
+   "announcements": 0.5
   },
   "2025-01": {
-   "artifacts": 0.8,
-   "core_devs": 0.167,
-   "comms": 0.333,
-   "github": 0.833
+   "fip_process": 0.778,
+   "core_devs": null,
+   "upgrades": 0.5,
+   "announcements": 0.5
   },
   "2025-02": {
-   "artifacts": 0.8,
+   "fip_process": 0.889,
    "core_devs": 1.0,
-   "comms": 0.778,
-   "github": 0.778
+   "upgrades": 0.25,
+   "announcements": 0.667
   },
   "2025-03": {
-   "artifacts": 0.6,
+   "fip_process": 1.0,
    "core_devs": 1.0,
-   "comms": 0.889,
-   "github": 0.556
+   "upgrades": 0.25,
+   "announcements": 1.0
   },
   "2025-04": {
-   "artifacts": 0.7,
-   "core_devs": 0.0,
-   "comms": 1.0,
-   "github": 0.611
+   "fip_process": 1.0,
+   "core_devs": null,
+   "upgrades": 0.25,
+   "announcements": 0.5
   },
   "2025-05": {
-   "artifacts": 0.7,
-   "core_devs": 0.167,
-   "comms": 0.222,
-   "github": 0.722
+   "fip_process": 0.889,
+   "core_devs": 0.4,
+   "upgrades": 0.0,
+   "announcements": 0.667
   },
   "2025-06": {
-   "artifacts": 0.4,
-   "core_devs": 0.167,
-   "comms": 0.111,
-   "github": 0.722
+   "fip_process": 0.667,
+   "core_devs": 0.4,
+   "upgrades": 0.25,
+   "announcements": 0.833
   },
   "2025-07": {
-   "artifacts": 0.6,
-   "core_devs": 0.0,
-   "comms": 0.222,
-   "github": 0.667
+   "fip_process": 1.0,
+   "core_devs": null,
+   "upgrades": 0.25,
+   "announcements": 0.5
   },
   "2025-08": {
-   "artifacts": 0.6,
+   "fip_process": 0.778,
    "core_devs": 1.0,
-   "comms": 0.667,
-   "github": 0.722
+   "upgrades": 1.0,
+   "announcements": 0.333
   },
   "2025-09": {
-   "artifacts": 0.9,
+   "fip_process": 0.889,
    "core_devs": 1.0,
-   "comms": 0.889,
-   "github": 0.722
+   "upgrades": 1.0,
+   "announcements": 0.333
   },
   "2025-10": {
-   "artifacts": 0.9,
-   "core_devs": 0.667,
-   "comms": 0.111,
-   "github": 0.778
+   "fip_process": 0.778,
+   "core_devs": 0.8,
+   "upgrades": 1.0,
+   "announcements": 1.0
   },
   "2025-11": {
-   "artifacts": 0.4,
-   "core_devs": 0.833,
-   "comms": 0.333,
-   "github": 0.667
+   "fip_process": 0.889,
+   "core_devs": 1.0,
+   "upgrades": 0.0,
+   "announcements": 1.0
   },
   "2025-12": {
-   "artifacts": 0.3,
-   "core_devs": 1.0,
-   "comms": 0.333,
-   "github": 0.556
+   "fip_process": 0.667,
+   "core_devs": 0.8,
+   "upgrades": 0.0,
+   "announcements": 0.667
   },
   "2026-01": {
-   "artifacts": 0.4,
-   "core_devs": 1.0,
-   "comms": 0.444,
-   "github": 0.5
+   "fip_process": 0.778,
+   "core_devs": 0.8,
+   "upgrades": 0.0,
+   "announcements": 0.667
   },
   "2026-02": {
-   "artifacts": 0.4,
+   "fip_process": 1.0,
    "core_devs": 1.0,
-   "comms": 0.667,
-   "github": 0.5
+   "upgrades": 0.25,
+   "announcements": 0.667
   },
   "2026-03": {
-   "artifacts": 0.7,
-   "core_devs": 1.0,
-   "comms": 0.0,
-   "github": 0.778
+   "fip_process": 1.0,
+   "core_devs": 0.8,
+   "upgrades": 0.5,
+   "announcements": 0.333
   },
   "2026-04": {
-   "artifacts": 0.7,
+   "fip_process": 0.889,
    "core_devs": 1.0,
-   "comms": 0.667,
-   "github": 0.778
+   "upgrades": 1.0,
+   "announcements": 0.333
   },
   "2026-05": {
-   "artifacts": 0.4,
+   "fip_process": 0.889,
    "core_devs": 1.0,
-   "comms": 1.0,
-   "github": 0.5
+   "upgrades": 1.0,
+   "announcements": 1.0
   },
   "2026-06": {
-   "artifacts": 0.5,
+   "fip_process": 0.778,
    "core_devs": 1.0,
-   "comms": 0.222,
-   "github": 0.722
+   "upgrades": 1.0,
+   "announcements": 0.833
   },
   "2026-07": {
-   "artifacts": 0.0,
-   "core_devs": 0.167,
-   "comms": 0.444,
-   "github": 0.389
+   "fip_process": 0.889,
+   "core_devs": 1.0,
+   "upgrades": 0.0,
+   "announcements": 0.333
   },
   "2026-08": {
-   "artifacts": 0.4,
+   "fip_process": 0.889,
    "core_devs": 1.0,
-   "comms": 0.667,
-   "github": 0.778
+   "upgrades": 0.5,
+   "announcements": 0.333
   },
   "2026-09": {
-   "artifacts": 0.9,
+   "fip_process": 0.889,
    "core_devs": null,
-   "comms": 0.444,
-   "github": 0.556
+   "upgrades": 0.75,
+   "announcements": 0.5
   },
   "2026-10": {
-   "artifacts": 0.9,
+   "fip_process": 0.889,
    "core_devs": 1.0,
-   "comms": 0.889,
-   "github": 0.667
+   "upgrades": 1.0,
+   "announcements": 0.333
   },
   "2026-11": {
-   "artifacts": 0.6,
+   "fip_process": 1.0,
    "core_devs": 1.0,
-   "comms": 0.333,
-   "github": 0.889
+   "upgrades": 1.0,
+   "announcements": 1.0
   },
   "2026-12": {
-   "artifacts": 0.6,
+   "fip_process": 0.889,
    "core_devs": null,
-   "comms": 0.778,
-   "github": 0.5
+   "upgrades": 1.0,
+   "announcements": 1.0
   }
  }
 }

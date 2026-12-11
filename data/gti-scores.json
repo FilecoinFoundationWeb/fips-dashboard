@@ -1,0 +1,98 @@
+{
+ "CATEGORIES": [
+  {
+   "id": "artifacts",
+   "name": "Published Governance Artifacts",
+   "short": "Artifacts",
+   "weight": 0.3,
+   "color": "#0891b2",
+   "description": "Measures existence and freshness of canonical governance documents.",
+   "denominator": "10 points (2 + 4 + 4)",
+   "metrics": [
+    "FIP Editor Handbook published & current",
+    "Governance Overview docs published & current",
+    "Monthly Governance Summary Reports"
+   ]
+  },
+  {
+   "id": "core_devs",
+   "name": "Core Devs Transparency",
+   "short": "Core Devs",
+   "weight": 0.35,
+   "color": "#7c3aed",
+   "description": "Tracks documentation quality of core developer meetings.",
+   "denominator": "6 points (1 + 1 + 4)",
+   "metrics": [
+    "Core Devs meeting recordings published",
+    "Meeting notes published on time",
+    "Agenda published in advance with FIP discussion items"
+   ]
+  },
+  {
+   "id": "comms",
+   "name": "Governance Communications",
+   "short": "Communications",
+   "weight": 0.25,
+   "color": "#ea580c",
+   "description": "Evaluates public communication about governance activities.",
+   "denominator": "9 points (6 + 3)",
+   "metrics": [
+    "Governance blog posts or newsletters published",
+    "Community calls with governance updates",
+    "Social media or forum posts about governance decisions"
+   ]
+  },
+  {
+   "id": "github",
+   "name": "GitHub Activity Index",
+   "short": "GitHub",
+   "weight": 0.1,
+   "color": "#059669",
+   "description": "Measures engagement quality on governance repositories.",
+   "denominator": "18 points (6 + 6 + 6)",
+   "metrics": [
+    "New FIPs submitted and advancing through lifecycle",
+    "PR review turnaround and community engagement",
+    "Discussion activity on governance repos"
+   ]
+  }
+ ],
+ "MONTHLY_SCORES": {
+  "2024-07": {
+   "artifacts": 0.8,
+   "core_devs": 0.333,
+   "comms": 0,
+   "github": 0.167
+  },
+  "2024-08": {
+   "artifacts": 0.8,
+   "core_devs": 0.667,
+   "comms": 0.556,
+   "github": 0.389
+  },
+  "2024-09": {
+   "artifacts": 0.8,
+   "core_devs": 0.5,
+   "comms": 0.778,
+   "github": 0.389
+  },
+  "2024-10": {
+   "artifacts": 0.6,
+   "core_devs": 0.833,
+   "comms": 0.667,
+   "github": 0.5
+  },
+  "2024-11": {
+   "artifacts": 0.6,
+   "core_devs": 0.667,
+   "comms": 0.556,
+   "github": 0.611
+  },
+  "2024-12": {
+   "artifacts": 0.5,
+   "core_devs": 0.667,
+   "comms": 0.667,
+   "github": 0.278
+  }
+ }
+}

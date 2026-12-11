@@ -66,172 +66,172 @@
  ],
  "MONTHLY_SCORES": {
   "2024-07": {
-   "artifacts": 0.4,
+   "artifacts": 0.5,
    "core_devs": 0.167,
    "comms": 0.333,
    "github": 0.444
   },
   "2024-08": {
-   "artifacts": 0.5,
-   "core_devs": 0.833,
+   "artifacts": 0.9,
+   "core_devs": 1.0,
    "comms": 0.556,
-   "github": 0.556
+   "github": 0.889
   },
   "2024-09": {
-   "artifacts": 0.4,
-   "core_devs": 0.833,
-   "comms": 0.444,
-   "github": 0.667
+   "artifacts": 0.9,
+   "core_devs": 1.0,
+   "comms": 0.556,
+   "github": 0.889
   },
   "2024-10": {
-   "artifacts": 0.6,
+   "artifacts": 0.4,
    "core_devs": 0.0,
-   "comms": 0.556,
-   "github": 0.778
+   "comms": 0.778,
+   "github": 0.444
   },
   "2024-11": {
-   "artifacts": 0.6,
-   "core_devs": 0.833,
-   "comms": 0.556,
+   "artifacts": 0.7,
+   "core_devs": 1.0,
+   "comms": 0.889,
    "github": 0.611
   },
   "2024-12": {
-   "artifacts": 0.4,
-   "core_devs": 0.833,
-   "comms": 0.444,
-   "github": 0.444
-  },
-  "2025-01": {
-   "artifacts": 0.3,
-   "core_devs": 0.167,
-   "comms": 0.222,
-   "github": 0.389
-  },
-  "2025-02": {
-   "artifacts": 0.4,
-   "core_devs": 0.833,
-   "comms": 0.444,
-   "github": 0.611
-  },
-  "2025-03": {
-   "artifacts": 0.5,
-   "core_devs": 0.667,
-   "comms": 0.444,
-   "github": 0.611
-  },
-  "2025-04": {
-   "artifacts": 0.2,
-   "core_devs": 0.0,
-   "comms": 0.111,
-   "github": 0.389
-  },
-  "2025-05": {
-   "artifacts": 0.5,
+   "artifacts": 1.0,
    "core_devs": 1.0,
-   "comms": 0.444,
+   "comms": 0.333,
    "github": 0.778
   },
-  "2025-06": {
-   "artifacts": 0.5,
-   "core_devs": 1.0,
-   "comms": 0.556,
+  "2025-01": {
+   "artifacts": 0.8,
+   "core_devs": 0.167,
+   "comms": 0.333,
    "github": 0.833
   },
+  "2025-02": {
+   "artifacts": 0.8,
+   "core_devs": 1.0,
+   "comms": 0.778,
+   "github": 0.778
+  },
+  "2025-03": {
+   "artifacts": 0.6,
+   "core_devs": 1.0,
+   "comms": 0.889,
+   "github": 0.556
+  },
+  "2025-04": {
+   "artifacts": 0.7,
+   "core_devs": 0.0,
+   "comms": 1.0,
+   "github": 0.611
+  },
+  "2025-05": {
+   "artifacts": 0.7,
+   "core_devs": 0.167,
+   "comms": 0.222,
+   "github": 0.722
+  },
+  "2025-06": {
+   "artifacts": 0.4,
+   "core_devs": 0.167,
+   "comms": 0.111,
+   "github": 0.722
+  },
   "2025-07": {
-   "artifacts": 0.1,
+   "artifacts": 0.6,
    "core_devs": 0.0,
    "comms": 0.222,
-   "github": 0.389
+   "github": 0.667
   },
   "2025-08": {
-   "artifacts": 0.4,
-   "core_devs": 0.833,
+   "artifacts": 0.6,
+   "core_devs": 1.0,
    "comms": 0.667,
    "github": 0.722
   },
   "2025-09": {
-   "artifacts": 0.7,
-   "core_devs": 0.833,
-   "comms": 0.778,
+   "artifacts": 0.9,
+   "core_devs": 1.0,
+   "comms": 0.889,
    "github": 0.722
   },
   "2025-10": {
-   "artifacts": 0.6,
-   "core_devs": 0.833,
-   "comms": 0.667,
-   "github": 0.667
+   "artifacts": 0.9,
+   "core_devs": 0.667,
+   "comms": 0.111,
+   "github": 0.778
   },
   "2025-11": {
-   "artifacts": 0.3,
-   "core_devs": 0.667,
-   "comms": 0.444,
-   "github": 0.444
+   "artifacts": 0.4,
+   "core_devs": 0.833,
+   "comms": 0.333,
+   "github": 0.667
   },
   "2025-12": {
-   "artifacts": 0.5,
-   "core_devs": 0.833,
-   "comms": 0.556,
-   "github": 0.611
+   "artifacts": 0.3,
+   "core_devs": 1.0,
+   "comms": 0.333,
+   "github": 0.556
   },
   "2026-01": {
-   "artifacts": 0.3,
-   "core_devs": 0.667,
+   "artifacts": 0.4,
+   "core_devs": 1.0,
    "comms": 0.444,
-   "github": 0.444
+   "github": 0.5
   },
   "2026-02": {
    "artifacts": 0.4,
-   "core_devs": 0.833,
-   "comms": 0.444,
-   "github": 0.444
+   "core_devs": 1.0,
+   "comms": 0.667,
+   "github": 0.5
   },
   "2026-03": {
-   "artifacts": 0.6,
+   "artifacts": 0.7,
    "core_devs": 1.0,
-   "comms": 0.556,
-   "github": 0.944
+   "comms": 0.0,
+   "github": 0.778
   },
   "2026-04": {
    "artifacts": 0.7,
    "core_devs": 1.0,
-   "comms": 0.778,
-   "github": 1.0
-  },
-  "2026-05": {
-   "artifacts": 0.7,
-   "core_devs": 1.0,
-   "comms": 1.0,
+   "comms": 0.667,
    "github": 0.778
   },
+  "2026-05": {
+   "artifacts": 0.4,
+   "core_devs": 1.0,
+   "comms": 1.0,
+   "github": 0.5
+  },
   "2026-06": {
-   "artifacts": 0.6,
-   "core_devs": 0.833,
-   "comms": 0.889,
-   "github": 0.667
+   "artifacts": 0.5,
+   "core_devs": 1.0,
+   "comms": 0.222,
+   "github": 0.722
   },
   "2026-07": {
    "artifacts": 0.0,
    "core_devs": 0.167,
-   "comms": 0.111,
+   "comms": 0.444,
    "github": 0.389
   },
   "2026-08": {
-   "artifacts": 0.5,
+   "artifacts": 0.4,
    "core_devs": 1.0,
-   "comms": 0.0,
-   "github": 0.611
+   "comms": 0.667,
+   "github": 0.778
   },
   "2026-09": {
-   "artifacts": 0.7,
-   "core_devs": 0.0,
-   "comms": 0.333,
-   "github": 0.444
+   "artifacts": 0.9,
+   "core_devs": null,
+   "comms": 0.444,
+   "github": 0.556
   },
   "2026-10": {
    "artifacts": 0.9,
    "core_devs": 1.0,
    "comms": 0.889,
-   "github": 0.556
+   "github": 0.667
   },
   "2026-11": {
    "artifacts": 0.6,
@@ -243,7 +243,7 @@
    "artifacts": 0.6,
    "core_devs": null,
    "comms": 0.778,
-   "github": 0.278
+   "github": 0.5
   }
  }
 }

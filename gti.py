@@ -84,9 +84,36 @@ def _text(s):
     return esc(html.unescape(re.sub(r'<[^>]+>', '', str(s))).strip())
 
 
+def _link(url):
+    """Only plain https links from the source data are rendered as links."""
+    return url if isinstance(url, str) and re.match(r'^https://[\w.-]+(/[^\s"<>]*)?$', url) else ''
+
+
+def _items(d, cat, subs):
+    """The linked public items behind one category's points, one collapsible list per sub-metric."""
+    rows = []
+    for key, c, cap, name in subs:
+        if c != cat:
+            continue
+        its = d['items'].get(key, [])
+        found = f' ({len(its)} found)' if len(its) > cap else ''
+        head = f'{esc(name)}: {min(len(its), cap)}/{cap}{found}'
+        if not its:
+            rows.append(f'<li class="note">{head}</li>')
+            continue
+        lis = ''.join(
+            (f'<li><a href="{esc(_link(i.get("url")))}" target="_blank" rel="noopener">{_text(i.get("title", ""))}</a>'
+             if _link(i.get('url')) else f'<li>{_text(i.get("title", ""))}')
+            + f' <span class="note">{esc(str(i.get("date", ""))[:10])}</span></li>' for i in its[:15])
+        more = f'<li class="note">… and {len(its) - 15} more</li>' if len(its) > 15 else ''
+        rows.append(f'<li><details><summary>{head}</summary><ul>{lis}{more}</ul></details></li>')
+    return f'<ul>{"".join(rows)}</ul>'
+
+
 def _breakdown(months, cats, details):
     """Check-my-math cards: points per category, the formula and the evidence note for each month."""
     out = []
+    subs = [tuple(x) for x in details.get('_submetrics', [])]
     for m in reversed(months):
         d = details.get(m['month'])
         if not d or 'points' not in d:
@@ -109,16 +136,18 @@ def _breakdown(months, cats, details):
         notes = ''.join(
             f'<li><strong style="color:{esc(c["color"])}">{esc(c["short"])}</strong> '
             + (f'excluded: {_text(ex[c["id"]])}' if c['id'] in ex
-               else f'{pts[c["id"]]}/{maxes[c["id"]]}: {_text(d.get("notes", {}).get(c["id"], ""))}') + '</li>' for c in cats)
+               else f'{pts[c["id"]]}/{maxes[c["id"]]}' + (_items(d, c['id'], subs) if d.get('items') else
+                                                           f': {_text(d.get("notes", {}).get(c["id"], ""))}')) + '</li>' for c in cats)
         when = _month(m['month']) + (' (to date)' if d.get('partial') else '')
         out.append(f'<details class="call-notes compact"><summary>{esc(when)} — {_pct(m["index"])} '
                    f'<span class="hint" style="font-weight:400">({tags})</span></summary>'
                    f'<div class="note-group"><p class="note">Index = {formula} = {_pct(m["index"])}</p>'
-                   f'<p class="note">{meet_html}</p><ul>{notes}</ul></div></details>')
+                   f'<p class="note">{meet_html}' + (f' · {int(d["participants"])} people active in FIPs PRs, reviews and Discussions' if isinstance(d.get('participants'), int) else '')
+                   + f'</p><ul>{notes}</ul></div></details>')
     if not out:
         return ''
     return ('<section class="card" id="math"><div class="card-head"><h2>Check the math</h2>'
-            '<span class="hint">Points earned per category each month, with the evidence behind them.</span></div>'
+            '<span class="hint">Every point is a public item; open a month to see and follow the links.</span></div>'
             f'<div class="card-body">{"".join(out)}</div></section>')
 
 
@@ -200,17 +229,21 @@ def gti_page(page):
         d = (latest['index'] - prev['index']) * 100
         change = f'{d:+.1f} pts'
     partial = (details.get(latest['month']) or {}).get('partial')
+    rolling = sum(m['index'] for m in months[-3:]) / len(months[-3:])
     counts = [('Latest index', _pct(latest['index'])),
+              ('3-month average', _pct(rolling)),
               ('Month scored', _month(latest['month']) + (' (to date)' if partial else '')),
               ('Change so far vs prior month' if partial else 'Change vs prior month', change or '—'),
-              ('Months tracked', str(len(months)))]
+]
     stats = '<section class="stats">' + ''.join(
         f'<div class="stat"><div class="label">{esc(lbl)}</div><div class="value">{esc(v)}</div></div>' for lbl, v in counts) + '</section>'
 
     intro = ('<section class="card"><div class="card-body" style="padding-top:18px">'
-             '<p>The Governance Transparency &amp; Engagement Index scores how openly and consistently Filecoin governance is run '
-             'each month, across four weighted categories: published governance artifacts, Core Devs transparency, governance '
-             f'communications and GitHub activity. Scores and method come from <a href="{REPO_URL}" target="_blank" rel="noopener">{esc(REPO)}</a>.</p>'
+             '<p>The Governance Transparency Index scores how openly Filecoin governance work is carried out and documented each month: '
+             'whether proposals, decisions, Core Devs calls and network upgrades leave a public record people can follow. It covers four '
+             'weighted categories (governance artifacts, Core Devs transparency, communications and GitHub activity), and every point is '
+             'one linked public item, so each score can be checked. It measures process transparency, not whether individual decisions were right. '
+             f'Data and method come from <a href="{REPO_URL}" target="_blank" rel="noopener">{esc(REPO)}</a>.</p>'
              '<p class="note">This page is unlisted: it isn\'t in the menu and search engines are asked not to index it. '
              'Find it again by typing <strong>gti</strong> in the search box. Anyone with the link can still open it.'
              + (' Scores shown are the bundled copy, because the source repository could not be read during this build.' if source != 'live' else '')

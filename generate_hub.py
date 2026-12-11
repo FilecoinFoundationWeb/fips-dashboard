@@ -24,6 +24,7 @@ import lifecycle_explainers as lx
 import fip_pages
 import frc_pages
 import editors
+import gti
 import extras
 from fip_utils import html_escape as esc
 from theme import page
@@ -1059,7 +1060,8 @@ def main():
                      ('fip-lifecycle.html', lambda _ctx: REDIRECT_HOME), ('core-devs.html', core_devs_page),
                      ('implementers.html', implementers_page),
                      ('network-upgrades.html', upgrades_page),
-                     ('editors.html', lambda c: editors.editors_page(c, page, fip_a, fmt_date))):
+                     ('editors.html', lambda c: editors.editors_page(c, page, fip_a, fmt_date)),
+                     ('gti.html', lambda _ctx: gti.gti_page(page))):
         with open(name, 'w', encoding='utf-8') as f:
             f.write(fn(ctx))
         print(f'Generated {name}')

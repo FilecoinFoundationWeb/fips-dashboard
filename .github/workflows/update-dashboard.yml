@@ -70,6 +70,8 @@ jobs:
           git add fips-index.json feed.xml calendar.ics data.json
           # Unlisted editor checklist (reached by typing "editor" in the search box)
           git add editors.html
+          # Unlisted Governance Transparency Index (reached by typing "gti" in the search box)
+          git add gti.html
           if [ -d og ]; then git add -A og; fi
           if ! git diff --staged --quiet; then
             git commit -m "Auto-update dashboard $(date +'%Y-%m-%d %H:%M:%S')"

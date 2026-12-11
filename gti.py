@@ -5,12 +5,16 @@ Not in the nav, footer or sitemap, and marked noindex. The header search
 offers it only when someone types "gti". The scores come from
 ThatGuyLLC/governance-transparency-index: CATEGORIES and MONTHLY_SCORES are
 read from its generate_governance_index.py as plain literals (parsed, never
-executed). If that fetch fails, data/gti-scores.json is used instead.
+executed), and the per-month points and evidence notes from its
+data/months.json. If either fetch fails, the bundled copies in data/
+(gti-scores.json, gti-months.json) are used instead.
 """
 
 import ast
+import html
 import json
 import os
+import re
 import urllib.request
 from datetime import datetime
 
@@ -19,8 +23,9 @@ from fip_utils import html_escape as esc
 REPO = 'ThatGuyLLC/governance-transparency-index'
 REPO_URL = f'https://github.com/{REPO}'
 SOURCE_URL = f'https://raw.githubusercontent.com/{REPO}/master/generate_governance_index.py'
-LIVE_URL = 'https://gov-transparency-index-filecoin.netlify.app/'
+MONTHS_URL = f'https://raw.githubusercontent.com/{REPO}/master/data/months.json'
 FALLBACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'gti-scores.json')
+MONTHS_FALLBACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'gti-months.json')
 
 
 def _literals(source):
@@ -55,6 +60,61 @@ def load_scores():
         print(f'GTI: could not read {SOURCE_URL} ({e}); using the bundled copy')
     with open(FALLBACK, encoding='utf-8') as f:
         return json.load(f), 'bundled'
+
+
+def load_months():
+    """Per-month points, meeting line and evidence notes, keyed 'YYYY-MM'. {} if unavailable."""
+    try:
+        req = urllib.request.Request(MONTHS_URL, headers={'User-Agent': 'fips-dashboard'})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = json.loads(r.read().decode('utf-8'))
+        if isinstance(d, dict) and d:
+            return d
+    except Exception as e:
+        print(f'GTI: could not read {MONTHS_URL} ({e}); using the bundled copy')
+    try:
+        with open(MONTHS_FALLBACK, encoding='utf-8') as f:
+            return json.load(f)
+    except OSError:
+        return {}
+
+
+def _text(s):
+    """Plain text from a note in the source repo: tags dropped, entities decoded, then escaped here."""
+    return esc(html.unescape(re.sub(r'<[^>]+>', '', str(s))).strip())
+
+
+def _breakdown(months, cats, details):
+    """Check-my-math cards: points per category, the formula and the evidence note for each month."""
+    out = []
+    for m in reversed(months):
+        d = details.get(m['month'])
+        if not d or 'points' not in d:
+            continue
+        pts = d['points']
+        maxes = {c['id']: c.get('max') for c in cats}
+        if any(not maxes[c['id']] or c['id'] not in pts for c in cats):
+            continue
+        tags = ' · '.join(f'{esc(c["short"])} {pts[c["id"]]}/{maxes[c["id"]]}' for c in cats)
+        formula = ' + '.join(f'{c["weight"]:.2f}×({pts[c["id"]]}/{maxes[c["id"]]})' for c in cats)
+        meeting = d.get('meeting', {})
+        meet = _text(meeting.get('html', '') if isinstance(meeting, dict) else meeting)
+        issue = re.search(r'core-devs/issues/(\d+)', meeting.get('html', '') if isinstance(meeting, dict) else '')
+        meet_html = meet + (f' · <a href="https://github.com/filecoin-project/core-devs/issues/{issue.group(1)}" '
+                            f'target="_blank" rel="noopener">issue #{issue.group(1)}</a>' if issue else '')
+        notes = ''.join(
+            f'<li><strong style="color:{esc(c["color"])}">{esc(c["short"])}</strong> {pts[c["id"]]}/{maxes[c["id"]]}: '
+            f'{_text(d.get("notes", {}).get(c["id"], ""))}</li>' for c in cats)
+        when = _month(m['month']) + (' (to date)' if d.get('partial') else '')
+        out.append(f'<details class="call-notes compact"><summary>{esc(when)} — {_pct(m["index"])} '
+                   f'<span class="hint" style="font-weight:400">({tags})</span></summary>'
+                   f'<div class="note-group"><p class="note">Index = {formula} = {_pct(m["index"])}</p>'
+                   f'<p class="note">{meet_html}</p><ul>{notes}</ul></div></details>')
+    if not out:
+        return ''
+    return ('<section class="card" id="math"><div class="card-head"><h2>Check the math</h2>'
+            '<span class="hint">Points earned per category each month, with the evidence behind them.</span></div>'
+            f'<div class="card-body">{"".join(out)}</div></section>')
 
 
 def _month(key, fmt='%b %Y'):
@@ -100,8 +160,10 @@ def gti_page(page):
     data, source = load_scores()
     cats = data['CATEGORIES']
     weights = {c['id']: c['weight'] for c in cats}
-    months = [{'month': k, 'scores': v, 'index': sum(v[c] * weights[c] for c in v)}
+    # Same rounding as the source site: ratios to 3 places, then the weighted sum.
+    months = [{'month': k, 'scores': v, 'index': round(sum(round(v[c], 3) * weights[c] for c in v), 3)}
               for k, v in sorted(data['MONTHLY_SCORES'].items())]
+    details = load_months()
     latest = months[-1]
     prev = months[-2] if len(months) > 1 else None
 
@@ -114,9 +176,10 @@ def gti_page(page):
     if prev:
         d = (latest['index'] - prev['index']) * 100
         change = f'{d:+.1f} pts'
+    partial = (details.get(latest['month']) or {}).get('partial')
     counts = [('Latest index', _pct(latest['index'])),
-              ('Month scored', _month(latest['month'])),
-              ('Change vs prior month', change or '—'),
+              ('Month scored', _month(latest['month']) + (' (to date)' if partial else '')),
+              ('Change so far vs prior month' if partial else 'Change vs prior month', change or '—'),
               ('Months tracked', str(len(months)))]
     stats = '<section class="stats">' + ''.join(
         f'<div class="stat"><div class="label">{esc(lbl)}</div><div class="value">{esc(v)}</div></div>' for lbl, v in counts) + '</section>'
@@ -124,8 +187,7 @@ def gti_page(page):
     intro = ('<section class="card"><div class="card-body" style="padding-top:18px">'
              '<p>The Governance Transparency &amp; Engagement Index scores how openly and consistently Filecoin governance is run '
              'each month, across four weighted categories: published governance artifacts, Core Devs transparency, governance '
-             f'communications and GitHub activity. Scores and method come from <a href="{REPO_URL}" target="_blank" rel="noopener">{esc(REPO)}</a>'
-             f' (also live at <a href="{LIVE_URL}" target="_blank" rel="noopener">the standalone dashboard</a>).</p>'
+             f'communications and GitHub activity. Scores and method come from <a href="{REPO_URL}" target="_blank" rel="noopener">{esc(REPO)}</a>.</p>'
              '<p class="note">This page is unlisted: it isn\'t in the menu and search engines are asked not to index it. '
              'Find it again by typing <strong>gti</strong> in the search box. Anyone with the link can still open it.'
              + (' Scores shown are the bundled copy, because the source repository could not be read during this build.' if source != 'live' else '')
@@ -164,11 +226,12 @@ def gti_page(page):
                  f'<tbody>{qrows}</tbody></table></div></div></section>')
 
     update = ('<section class="card" id="update"><div class="card-head"><h2>Adding a month</h2></div><div class="card-body">'
-              f'<p>Add the month to <code>MONTHLY_SCORES</code> in <a href="{REPO_URL}/blob/master/generate_governance_index.py" target="_blank" rel="noopener">generate_governance_index.py</a> '
-              'and commit it. This page picks up the change on its next rebuild (every 6 hours). Scores are ratios from 0 to 1, '
-              'one per category, taken from the monthly scoring sheet.</p></div></section>')
+              f'<p>Add the month to <a href="{REPO_URL}/blob/master/data/months.json" target="_blank" rel="noopener">data/months.json</a> '
+              '(points per category, the Core Devs meeting and a short evidence note for each category), run '
+              '<code>python3 generate_governance_index.py</code> to refresh <code>MONTHLY_SCORES</code>, and commit both. '
+              'This page picks up the change on its next rebuild (every 6 hours).</p></div></section>')
 
-    body = '\n'.join([stats, intro, chart, categories, monthly, quarterly, update])
+    body = '\n'.join(x for x in [stats, intro, chart, categories, monthly, quarterly, _breakdown(months, cats, details), update] if x)
     return page(title='Governance Transparency Index',
                 description='Monthly Filecoin governance transparency and engagement scores.',
                 current='gti', subtitle='How openly and consistently Filecoin governance is run, scored monthly.',

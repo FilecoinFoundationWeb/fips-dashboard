@@ -831,7 +831,7 @@ SEARCH_JS = """
     var words = q.split(/\\s+/).filter(Boolean);
     var hidden = /^editors?$/.test(q) ? '<li role="option"><a href="' + base + 'editors.html"><strong>Editors</strong> FIP editor checklist ' +
                  '<span class="s">unlisted</span></a></li>' : '';
-    if (/^(gti|transparency( index)?)$/.test(q)) hidden += '<li role="option"><a href="' + base + 'gti.html"><strong>GTI</strong> Governance Transparency Index ' +
+    if (/^(gti|transparency( index)?|performance( index)?)$/.test(q)) hidden += '<li role="option"><a href="' + base + 'gti.html"><strong>GTI</strong> Governance Team Performance Index ' +
                  '<span class="s">unlisted</span></a></li>';
     var hits = index.filter(function (f) {
       if (/^\\d+$/.test(num) && (f.n === num.padStart(4, '0') || f.n.indexOf(num) === 0 || String(+f.n) === num)) return true;

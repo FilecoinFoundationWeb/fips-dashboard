@@ -1,0 +1,521 @@
+{
+ "2024-07": {
+  "points": {
+   "artifacts": 4,
+   "core_devs": 1,
+   "comms": 3,
+   "github": 8
+  },
+  "meeting": {
+   "html": "📅 No meeting — agenda issue #176 published Jul 19 for Aug meeting",
+   "muted": true
+  },
+  "notes": {
+   "artifacts": "nv23 docs PR merged Jul 22; 2 FIP status updates on GitHub",
+   "core_devs": "Agenda issue #176 published Jul 19 for the Aug meeting. No July meeting → no recording, no decisions this month",
+   "comms": "3 network upgrade update posts on GitHub",
+   "github": "FIP issue updates + PR reviews; nv23/nv24 prep activity"
+  }
+ },
+ "2024-08": {
+  "points": {
+   "artifacts": 5,
+   "core_devs": 5,
+   "comms": 5,
+   "github": 10
+  },
+  "meeting": {
+   "html": "📅 Core Devs #73 — Aug 1, 2024 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/178\" target=\"_blank\">core-devs issue #178 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "Core devs list update PR merged; governance doc updates",
+   "core_devs": "Issue #178 · Agenda ✓ · Recording on YouTube (FilecoinProject channel) ✓ · Decisions: NV23/NV24, F3, FIP discussions",
+   "comms": "5 network/governance update posts",
+   "github": "Multiple FIP PR reviews + issue updates; F3 FIP activity"
+  }
+ },
+ "2024-09": {
+  "points": {
+   "artifacts": 4,
+   "core_devs": 5,
+   "comms": 4,
+   "github": 12
+  },
+  "meeting": {
+   "html": "📅 Core Devs #74 — Sep 5, 2024 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/181\" target=\"_blank\">core-devs issue #181 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "FIP governance doc updates; 2 FIP status transitions",
+   "core_devs": "Issue #181 · Agenda ✓ · Recording on YouTube ✓ · Decisions: F3, FIP-0094 MCOPY, FIP0001v2",
+   "comms": "4 network update posts",
+   "github": "FIP-0094 MCOPY review activity; F3 implementation PRs; issue updates"
+  }
+ },
+ "2024-10": {
+  "points": {
+   "artifacts": 6,
+   "core_devs": 0,
+   "comms": 5,
+   "github": 14
+  },
+  "meeting": {
+   "html": "📅 No Core Devs meeting this month",
+   "muted": true
+  },
+  "notes": {
+   "artifacts": "nv24 docs PR + upgrades.json PR merged; 2 additional FIP updates",
+   "core_devs": "No meeting in Oct 2024 → 0/6 points",
+   "comms": "5 network upgrade communication posts",
+   "github": "High activity: nv24 upgrade PRs, FIP PR reviews, issue updates"
+  }
+ },
+ "2024-11": {
+  "points": {
+   "artifacts": 6,
+   "core_devs": 5,
+   "comms": 5,
+   "github": 11
+  },
+  "meeting": {
+   "html": "📅 Core Devs #75 — Nov 14, 2024 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/186\" target=\"_blank\">core-devs issue #186 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "nv24 epochs update PR merged; governance announcements",
+   "core_devs": "Issue #186 · Agenda ✓ · Recording on YouTube ✓ · Decisions: Tuk Tuk/NV24, F3 testing, NV25 planning",
+   "comms": "5 network update posts",
+   "github": "NV24 prep PRs; FIP PR reviews; issue updates"
+  }
+ },
+ "2024-12": {
+  "points": {
+   "artifacts": 4,
+   "core_devs": 5,
+   "comms": 4,
+   "github": 8
+  },
+  "meeting": {
+   "html": "📅 Core Devs #76 — Dec 5, 2024 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/188\" target=\"_blank\">core-devs issue #188 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "FIP status updates; governance doc maintenance",
+   "core_devs": "Issue #188 · Agenda ✓ · Recording on YouTube ✓ · Decisions: F3 passive testing, EIP-1153, NV25 planning",
+   "comms": "4 posts",
+   "github": "FIP review activity; NV25 early planning PRs"
+  }
+ },
+ "2025-01": {
+  "points": {
+   "artifacts": 3,
+   "core_devs": 1,
+   "comms": 2,
+   "github": 7
+  },
+  "meeting": {
+   "html": "📅 No meeting — agenda issue #188 published Jan 27 for Feb meeting",
+   "muted": true
+  },
+  "notes": {
+   "artifacts": "Light month; 1 governance doc update",
+   "core_devs": "Agenda issue #188 published Jan 27 for Feb meeting. No January meeting → no recording, no decisions this month",
+   "comms": "2 posts",
+   "github": "FIP cleanup PRs; issue updates"
+  }
+ },
+ "2025-02": {
+  "points": {
+   "artifacts": 4,
+   "core_devs": 5,
+   "comms": 4,
+   "github": 11
+  },
+  "meeting": {
+   "html": "📅 Core Devs #77 — Feb 6, 2025 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/190\" target=\"_blank\">core-devs issue #190 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "FIP status updates; governance doc updates",
+   "core_devs": "Issue #190 · Agenda ✓ · Recording on YouTube ✓ · Decisions: F3, Core Devs structure, gas fee reform (FIP-0100)",
+   "comms": "4 posts",
+   "github": "FIP-0100 early PRs; issue updates; PR reviews"
+  }
+ },
+ "2025-03": {
+  "points": {
+   "artifacts": 5,
+   "core_devs": 4,
+   "comms": 4,
+   "github": 11
+  },
+  "meeting": {
+   "html": "📅 Core Devs #78 — Mar 7, 2025 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/192\" target=\"_blank\">core-devs issue #192 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "Teep &amp; Tock PR + NV25 epoch update PR merged; FIP-0100 docs",
+   "core_devs": "Issue #192 · Agenda ✓ · Recording on YouTube ✓ · Decisions: FIP-0100 updates (partial — some items pending)",
+   "comms": "4 posts",
+   "github": "NV25 epoch PRs; FIP-0100 review activity"
+  }
+ },
+ "2025-04": {
+  "points": {
+   "artifacts": 2,
+   "core_devs": 0,
+   "comms": 1,
+   "github": 7
+  },
+  "meeting": {
+   "html": "📅 No Core Devs meeting — numbering jumps #78→#80 (no #79)",
+   "muted": true
+  },
+  "notes": {
+   "artifacts": "Minimal — cleanup PRs only",
+   "core_devs": "No meeting in Apr 2025 (numbering jumps #78→#80, no #79) → 0/6 points",
+   "comms": "1 post",
+   "github": "Light activity: FIP cleanup + minor issue updates"
+  }
+ },
+ "2025-05": {
+  "points": {
+   "artifacts": 5,
+   "core_devs": 6,
+   "comms": 4,
+   "github": 14
+  },
+  "meeting": {
+   "html": "📅 Core Devs #80 — May 2, 2025 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/195\" target=\"_blank\">core-devs issue #195 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "FIP decision log updates; governance announcements",
+   "core_devs": "Issue #195 · Agenda ✓ · Recording on YouTube ✓ · Decisions: FIPs 97/98/100/86 → Final; FIP-0077 → Last Call (≥4 decisions)",
+   "comms": "4 posts",
+   "github": "High activity: multiple FIP transitions + PR reviews; NV26 planning"
+  }
+ },
+ "2025-06": {
+  "points": {
+   "artifacts": 5,
+   "core_devs": 6,
+   "comms": 5,
+   "github": 15
+  },
+  "meeting": {
+   "html": "📅 Core Devs #81 — Jun 5, 2025 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/197\" target=\"_blank\">core-devs issue #197 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "FIP decision log batch update; governance doc updates",
+   "core_devs": "Issue #197 · Agenda ✓ · Recording on YouTube (last YouTube meeting) ✓ · Decisions: FIPs 34/27/55/41/44/45 → Final; NV27 planning (≥4 decisions)",
+   "comms": "5 posts",
+   "github": "Very active: 15 FIP transitions in batch; NV27 FIP PR reviews"
+  }
+ },
+ "2025-07": {
+  "points": {
+   "artifacts": 1,
+   "core_devs": 0,
+   "comms": 2,
+   "github": 7
+  },
+  "meeting": {
+   "html": "📅 No Core Devs meeting this month",
+   "muted": true
+  },
+  "notes": {
+   "artifacts": "Minimal — FIP-0105 BLS merge only",
+   "core_devs": "No meeting in Jul 2025 → 0/6 points",
+   "comms": "2 posts",
+   "github": "Light activity: FIP-0105 BLS merge + minor issue updates"
+  }
+ },
+ "2025-08": {
+  "points": {
+   "artifacts": 4,
+   "core_devs": 5,
+   "comms": 6,
+   "github": 13
+  },
+  "meeting": {
+   "html": "📅 Core Devs #82 — Aug 7, 2025 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/199\" target=\"_blank\">core-devs issue #199 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "Meeting notes PR merged; FIP status updates",
+   "core_devs": "Issue #199 · Agenda ✓ · Recording on danny.spesh.com ✓ (platform change from #82 onward) · Decisions: NV27 code freeze, 7 FIPs queued",
+   "comms": "6 posts — NV27 communications ramp-up",
+   "github": "NV27 FIP PR activity; recording notes PR; issue updates"
+  }
+ },
+ "2025-09": {
+  "points": {
+   "artifacts": 7,
+   "core_devs": 5,
+   "comms": 7,
+   "github": 13
+  },
+  "meeting": {
+   "html": "📅 Core Devs #83 — Sep 5, 2025 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/202\" target=\"_blank\">core-devs issue #202 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "NV27 docs PR merged; governance decision log updated",
+   "core_devs": "Issue #202 · Agenda ✓ · Recording on danny.spesh.com ✓ · Decisions: NV27 Golden Week, calibnet Sep 10 confirmed",
+   "comms": "7 posts — NV27 upgrade communications peak",
+   "github": "NV27 PR merges; FIP status updates; calibnet upgrade PRs"
+  }
+ },
+ "2025-10": {
+  "points": {
+   "artifacts": 6,
+   "core_devs": 5,
+   "comms": 6,
+   "github": 12
+  },
+  "meeting": {
+   "html": "📅 Core Devs #84 — Oct 2, 2025 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/204\" target=\"_blank\">core-devs issue #204 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "FIP status batch update; NV27 mainnet docs",
+   "core_devs": "Issue #204 · Agenda ✓ · Recording on danny.spesh.com ✓ · Decisions: NV27 mainnet confirmed Sep 24; FIP statuses updated; FIP-0110 introduced",
+   "comms": "6 posts",
+   "github": "Post-NV27 FIP status PRs; FIP-0110 review; issue updates"
+  }
+ },
+ "2025-11": {
+  "points": {
+   "artifacts": 3,
+   "core_devs": 4,
+   "comms": 4,
+   "github": 8
+  },
+  "meeting": {
+   "html": "📅 Core Devs #85 — Nov 7, 2025 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/208\" target=\"_blank\">core-devs issue #208 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "Light artifacts; 1 governance update",
+   "core_devs": "Issue #208 · Agenda ✓ · Recording on danny.spesh.com ✓ · Decisions: NV28 planning start; FIP-0077 withdrawn; FDS7 (2 decisions — below cap)",
+   "comms": "4 posts",
+   "github": "NV28 early FIP PRs; FIP-0077 withdrawal; issue updates"
+  }
+ },
+ "2025-12": {
+  "points": {
+   "artifacts": 5,
+   "core_devs": 5,
+   "comms": 5,
+   "github": 11
+  },
+  "meeting": {
+   "html": "📅 Core Devs #86 — Dec 8, 2025 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/211\" target=\"_blank\">core-devs issue #211 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "FIP-0100 committee formalization docs; governance updates",
+   "core_devs": "Issue #211 · Agenda ✓ · Recording on danny.spesh.com ✓ · Decisions: FIP-0100 committee formalized; FIP-0111 EOA; NV28 pipeline confirmed",
+   "comms": "5 posts",
+   "github": "FIP-0111 PR activity; NV28 planning PRs; issue updates"
+  }
+ },
+ "2026-01": {
+  "points": {
+   "artifacts": 3,
+   "core_devs": 4,
+   "comms": 4,
+   "github": 8
+  },
+  "meeting": {
+   "html": "📅 Core Devs #87 — Jan 20, 2026 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/212\" target=\"_blank\">core-devs issue #212 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "Light artifacts; governance process doc update",
+   "core_devs": "Issue #212 · Agenda ✓ · Recording on danny.spesh.com ✓ · Decisions: FIP pipeline review; Export Sectors; NV28 timeline (2 decisions — below cap)",
+   "comms": "4 posts",
+   "github": "FIP-0112/113 early PRs; issue updates"
+  }
+ },
+ "2026-02": {
+  "points": {
+   "artifacts": 4,
+   "core_devs": 5,
+   "comms": 4,
+   "github": 8
+  },
+  "meeting": {
+   "html": "📅 Core Devs #88 — Feb 24, 2026 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/213\" target=\"_blank\">core-devs issue #213 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "FIP status updates; governance doc updates",
+   "core_devs": "Issue #213 · Agenda ✓ · Recording on danny.spesh.com ✓ · Decisions: FIPs 113/114 → Draft; FIP-115 introduced",
+   "comms": "4 posts",
+   "github": "FIP-0112/113/114/115 draft PRs; review comments"
+  }
+ },
+ "2026-03": {
+  "points": {
+   "artifacts": 6,
+   "core_devs": 6,
+   "comms": 5,
+   "github": 17
+  },
+  "meeting": {
+   "html": "📅 Core Devs #89 — Mar 17, 2026 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/214\" target=\"_blank\">core-devs issue #214 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "8 FIP PR merges incl. FIP-0112 → Last Call docs",
+   "core_devs": "Issue #214 · Agenda ✓ · Recording on danny.spesh.com ✓ · Decisions: FIP-0112 → Last Call; NV28 code freeze set (≥4 decisions)",
+   "comms": "5 posts",
+   "github": "Highest GitHub month: 8 FIP PRs merged; FIP-0112 transition; review activity"
+  }
+ },
+ "2026-04": {
+  "points": {
+   "artifacts": 7,
+   "core_devs": 6,
+   "comms": 7,
+   "github": 18
+  },
+  "meeting": {
+   "html": "📅 Core Devs #90 — Apr 14, 2026 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/215\" target=\"_blank\">core-devs issue #215 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "NV28 governance doc suite; FIP acceptance announcements",
+   "core_devs": "Issue #215 · Agenda ✓ · Recording on danny.spesh.com ✓ · Decisions: FIPs 112/113/114/115 → Accepted; NV28 code freeze (≥4 decisions)",
+   "comms": "7 posts — NV28 FIP acceptance communications",
+   "github": "Perfect GitHub month: 11 FIP PRs; NV28 acceptance batch; PR reviews (18/18 pts)"
+  }
+ },
+ "2026-05": {
+  "points": {
+   "artifacts": 7,
+   "core_devs": 6,
+   "comms": 9,
+   "github": 14
+  },
+  "meeting": {
+   "html": "📅 Core Devs #91 — May 13, 2026 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/220\" target=\"_blank\">core-devs issue #220 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "NV28 mainnet announcement; FIP Final docs; 2 FIP explainers on Slack",
+   "core_devs": "Issue #220 · Agenda ✓ · Recording on danny.spesh.com ✓ · Decisions: All FIPs → Final; NV28 mainnet May 27 confirmed (≥4 decisions)",
+   "comms": "Perfect comms month: NV28 mainnet comms + 2 FIP explainers on Slack (FIPs 112/113)",
+   "github": "NV28 mainnet PR #219 merged; FIP Final transitions; calibnet PR #217"
+  }
+ },
+ "2026-06": {
+  "points": {
+   "artifacts": 6,
+   "core_devs": 5,
+   "comms": 8,
+   "github": 12
+  },
+  "meeting": {
+   "html": "📅 Core Devs #92 — Jun 30, 2026 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/222\" target=\"_blank\">core-devs issue #222 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "FIPs 112–115 Final docs; NV28 retrospective artifacts",
+   "core_devs": "Issue #222 · Agenda ✓ · Recording on danny.spesh.com ✓ · Decisions: NV28 retrospective; FIP housekeeping (2 decisions — below cap)",
+   "comms": "8 posts + 2 FIP explainers on Slack (FIPs 114/115)",
+   "github": "Post-NV28 FIP housekeeping PRs; review comments; issue updates"
+  }
+ },
+ "2026-07": {
+  "points": {
+   "artifacts": 0,
+   "core_devs": 1,
+   "comms": 1,
+   "github": 7
+  },
+  "meeting": {
+   "html": "📅 No meeting — agenda issue #223 published Jul 30 for the Aug 5 meeting",
+   "muted": true
+  },
+  "notes": {
+   "artifacts": "No FIPs PRs merged; no charter or governance doc updates; no new FIP Discussions",
+   "core_devs": "Agenda issue #223 published Jul 30 for the Aug 5 meeting. No July meeting → no recording, no decisions this month",
+   "comms": "No network upgrade posts on GitHub; 1 public blog: “Solstice: Towards a Filecoin Service Economy” (Jul 17)",
+   "github": "1 issue update; 27 PR review comments (FIP-0118 Solstice draft) → cap 6; 0 FIP transitions"
+  }
+ },
+ "2026-08": {
+  "points": {
+   "artifacts": 5,
+   "core_devs": 6,
+   "comms": 0,
+   "github": 11
+  },
+  "meeting": {
+   "html": "📅 Core Devs #93 — Aug 5, 2026 (issue #223) and #94 — Aug 26, 2026 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/225\" target=\"_blank\">core-devs issue #225 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "Core Devs list update (#224); FRC-0116 merged and FIP-0118 Last Call announced (#1248, #1274); FIP-0118 → Last Call + FRC-0116 logged",
+   "core_devs": "Issues #223, #225 · Agenda ✓ · Recordings ✓ · Decisions: FIP-0118 Solstice, NV29 timeline and deferred scope; action items logged (≥4 decisions)",
+   "comms": "No network upgrade posts on GitHub and no public blog or Slack explainer found for August",
+   "github": "3 issue updates; 93 PR review comments on FIP-0118 → cap 6; 2 FIP transitions (FIP-0118 Last Call, FRC-0116)"
+  }
+ },
+ "2026-09": {
+  "points": {
+   "artifacts": 7,
+   "core_devs": 0,
+   "comms": 3,
+   "github": 8
+  },
+  "meeting": {
+   "html": "📅 No meeting — no agenda published for a future meeting this month",
+   "muted": true
+  },
+  "notes": {
+   "artifacts": "FIP editor proposal (#1289) and Core Devs cadence README update (cap 2); 2 new FIP Discussions + 1 NV upgrade-thread post; FIP-0118 → Accepted, FIP-0107 status update",
+   "core_devs": "No September meeting and no agenda published → 0 on all three sub-metrics (notes for #94 posted Sep 14)",
+   "comms": "1 network upgrade thread post + 2 governance Discussions on GitHub; no public blog or Slack explainer found",
+   "github": "0 issue updates; 9 PR review comments → cap 6; 2 FIP transitions (FIP-0118 Accepted, FIP-0107)"
+  }
+ },
+ "2026-10": {
+  "points": {
+   "artifacts": 9,
+   "core_devs": 6,
+   "comms": 8,
+   "github": 10
+  },
+  "meeting": {
+   "html": "📅 Core Devs #95 — Oct 28, 2026 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/229\" target=\"_blank\">core-devs issue #229 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "Editor list + CODEOWNERS updates (#1292, #1298, #1299; cap 2); NV29 thread posts + 2 FIP Discussions (cap 4); FIP-0118 → Final, activation record, new sector-lifetime FIP",
+   "core_devs": "Issue #229 · Agenda ✓ · Recording ✓ · Decisions: NV29 completion; FIP-0119, FIP-0117, payment channel removal, FRC-0120 and ClearState for NV30 (≥4 decisions)",
+   "comms": "NV29 Solstice upgrade metadata + thread posts on GitHub (cap 6); 2 public blogs (Oct 15 reward mechanics, Oct 19 Solstice)",
+   "github": "2 issue updates; 54 PR review comments → cap 6; 2 FIP transitions (FIP-0118 Final, new FIP draft)"
+  }
+ },
+ "2026-11": {
+  "points": {
+   "artifacts": 6,
+   "core_devs": 6,
+   "comms": 3,
+   "github": 16
+  },
+  "meeting": {
+   "html": "📅 Core Devs #96 — Nov 25, 2026 &nbsp;·&nbsp; <a class=\"cm-link\" href=\"https://github.com/filecoin-project/core-devs/issues/230\" target=\"_blank\">core-devs issue #230 ↗</a>"
+  },
+  "notes": {
+   "artifacts": "2 new FIP Discussions; FIP decision log: FIP-0119 Last Call → Accepted, FIPs 0121/0122/0123 → Last Call (cap 4); no charter updates",
+   "core_devs": "Issue #230 · Agenda ✓ · Recording ✓ · Decisions on FIPs 0119, 0121, 0122, 0123 and 0124 for NV30; NV30 timeline (≥4 decisions)",
+   "comms": "2 governance Discussions on GitHub; 1 FIP explainer on Slack (FIP-0119 one-pager)",
+   "github": "4 issue updates; 12 PR review comments → cap 6; 10 FIP transitions (new FIPs 0121–0124, FRC-0120, Last Calls, FIP-0119 Accepted) → cap 6"
+  }
+ },
+ "2026-12": {
+  "points": {
+   "artifacts": 6,
+   "core_devs": 0,
+   "comms": 7,
+   "github": 5
+  },
+  "partial": "scored through Dec 11, 2026",
+  "meeting": {
+   "html": "📅 No meeting yet this month — scored through Dec 11 (recordings for #92–#96 added to the core-devs README on Filecoin/IPFS Dec 9)",
+   "muted": true
+  },
+  "notes": {
+   "artifacts": "FIP editor list updates (#1326, #1328) and agent context doc (#1323) (cap 2); no new FIP Discussions or upgrade-thread posts; decision log: FIP-0124 Last Call, FIP-0122 Accepted, FIP-0121 Accepted + retired actors noted (cap 4)",
+   "core_devs": "No December call or agenda yet → 0 on all three sub-metrics so far",
+   "comms": "4 core-devs README updates on GitHub (meeting log, IPFS recording links for #92–#96); FIP one-pagers on Slack for FIPs 0122, 0121 and 0123 (cap 3)",
+   "github": "0 issue updates; 2 PR review comments; 3 FIP transitions (FIP-0124 Last Call, FIP-0122 and FIP-0121 Accepted)"
+  }
+ }
+}

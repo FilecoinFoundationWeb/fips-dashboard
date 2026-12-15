@@ -63,6 +63,22 @@ SCOPE_CUTOFF = {
     30: ('2026-12-15', 'scope cutoff and actor code freeze'),  # moved from Dec 11 (implementers' call, Dec 1)
 }
 
+# Upgrades whose scope has been locked: (date, upgrade name, source). Once an
+# upgrade is here, the in-scope rows of its planning discussion are its scope,
+# and the pages call them that instead of candidates. Add the next upgrade
+# when its scope is locked.
+SCOPE_LOCKED = {
+    30: ('2026-12-10', 'Ponderosa', 'https://github.com/filecoin-project/core-devs/discussions/228'),
+}
+
+
+def locked(nv):
+    """(lock datetime, upgrade name, source URL) if the upgrade's scope is locked, else None."""
+    rec = SCOPE_LOCKED.get(nv)
+    if not rec:
+        return None
+    return datetime.fromisoformat(rec[0]).replace(tzinfo=timezone.utc), rec[1], rec[2]
+
 
 def _cells(line):
     line = line.strip()

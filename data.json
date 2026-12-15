@@ -1,6 +1,6 @@
 {
  "about": "Filecoin FIPs and network upgrades from the public records in filecoin-project/FIPs and filecoin-project/core-devs, plus FRCs (standards that share the FIP numbering). Unofficial; the repos are the authority. \"mentions\" lists groups the FIP text mentions, not an impact assessment.",
- "generated_at": "2026-12-14T07:34:45Z",
+ "generated_at": "2026-12-15T09:53:43Z",
  "site": "https://filecoinfoundationweb.github.io/fips-dashboard/",
  "fips": [
   {
@@ -4013,8 +4013,8 @@
   {
    "number": "0123",
    "title": "Actor Type Indirection in the State Tree",
-   "status": "Last Call",
-   "file_status": "Last Call",
+   "status": "Accepted",
+   "file_status": "Accepted",
    "type": "Technical",
    "category": "Core",
    "authors": "Rod Vagg (@rvagg)",
@@ -4022,7 +4022,7 @@
    "discussions": [
     "https://github.com/filecoin-project/FIPs/discussions/1090"
    ],
-   "status_since": "2026-11-26T00:09:06Z",
+   "status_since": "2026-12-14T13:24:48Z",
    "history": [
     {
      "status": "Draft",
@@ -4033,13 +4033,14 @@
      "status": "Last Call",
      "since": "2026-11-26T00:09:06Z",
      "commit": "9d7a9d961d20e2b2cae91e70caa22eb9edd3376c"
+    },
+    {
+     "status": "Accepted",
+     "since": "2026-12-14T13:24:48Z",
+     "commit": "79ec0428d96f0a70efbfec705de5a3d1070c20a5"
     }
    ],
-   "last_call": {
-    "start": "2026-11-26T00:09:06Z",
-    "end": "2026-12-10T00:09:06Z",
-    "estimated_end": true
-   },
+   "last_call": null,
    "network_upgrade": null,
    "mentions": [
     "Storage providers",

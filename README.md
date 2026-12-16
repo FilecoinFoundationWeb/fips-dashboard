@@ -111,6 +111,7 @@ The scripts clone `filecoin-project/FIPs` (about 25 MB) and `filecoin-project/co
 | `fips_timeline_tracker.py` | Builds `fips-timeline-tracker.html` |
 | `fetch_fip_prs.py` | Prints open PRs and review state to the terminal |
 | `internal_report.py` | Builds the unpublished internal report in `internal/` |
+| `fpv.py` | Builds the unlisted `fpv.html` (type "fpv" in the search box): Service Orchestrators and their Filecoin Pay volume under FIP-0118, read live from an fpv-indexer in the browser |
 
 ## Usage
 

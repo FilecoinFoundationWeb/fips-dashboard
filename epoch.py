@@ -30,10 +30,34 @@ STYLE = r"""
 .ep-bad { color: var(--bad, #cf222e); font-weight: 600; }
 pre.ep-sh { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; overflow: auto; margin: 8px 0 0; }
 .ep-now { font-variant-numeric: tabular-nums; }
+.ep-explain p { margin: 0 0 10px; max-width: 78ch; }
+.ep-explain ol { margin: 4px 0 0; padding-left: 1.3em; max-width: 78ch; }
+.ep-explain li { margin: 4px 0; }
 </style>
 """
 
 BODY = r"""
+<section class="card"><div class="card-head"><h2>What this is</h2></div>
+<div class="card-body ep-explain">
+  <p><strong>An epoch is one step of the Filecoin chain.</strong> The chain moves forward one epoch every 30 seconds, and epochs are numbered
+  from the network's genesis, its first block. The clock never stops: an epoch where no block is made (a null round) still counts, so every
+  epoch number maps to one exact time.</p>
+  <p><strong>Network upgrades switch on at an epoch, not at a clock time.</strong> Each client release (Lotus, Forest, Venus) carries the upgrade
+  epoch, and every node changes to the new rules when the chain reaches it. Mainnet and Calibration started at different times, so the same
+  moment is a different epoch on each, and each network needs its own number.</p>
+  <p><strong>This page does the conversion for you.</strong> Pick a date and a time of day in UTC, and it gives the upgrade epoch for Mainnet and
+  Calibration at once, converts each back to a time to prove it, and prints the shell commands so anyone can check the result. It also turns
+  an epoch back into a date and shows the current epoch on both networks. Nothing is sent anywhere: it is all worked out in your browser
+  from each network's genesis time.</p>
+  <h3 class="sub-h">Picking an upgrade epoch</h3>
+  <ol>
+    <li>Agree the date and time in UTC. Upgrades usually land on the hour, such as 14:00 or 23:00; NV29 used 12:59:30, one epoch before 13:00.</li>
+    <li>Enter them below and take the epoch for each network. "Exact" means the time falls on an epoch boundary; if it doesn't, the epoch
+    rounds down and starts a few seconds earlier.</li>
+    <li>Check it with "Epoch to date and time" or the shell commands, then put it in the client releases and the upgrade announcement.</li>
+  </ol>
+</div></section>
+
 <section class="card"><div class="card-head"><h2>Current epoch</h2>
 <span class="hint">A new epoch every 30 seconds. Updates live.</span></div>
 <div class="card-body"><div class="ep-grid">

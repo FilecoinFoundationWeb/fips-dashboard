@@ -26,6 +26,7 @@ import frc_pages
 import editors
 import gti
 import fpv
+import epoch
 import extras
 from fip_utils import html_escape as esc
 from theme import page
@@ -1063,7 +1064,8 @@ def main():
                      ('network-upgrades.html', upgrades_page),
                      ('editors.html', lambda c: editors.editors_page(c, page, fip_a, fmt_date)),
                      ('gti.html', lambda _ctx: gti.gti_page(page)),
-                     ('fpv.html', lambda _ctx: fpv.fpv_page(page))):
+                     ('fpv.html', lambda _ctx: fpv.fpv_page(page)),
+                     ('epoch.html', lambda _ctx: epoch.epoch_page(page))):
         with open(name, 'w', encoding='utf-8') as f:
             f.write(fn(ctx))
         print(f'Generated {name}')

@@ -833,6 +833,8 @@ SEARCH_JS = """
                  '<span class="s">unlisted</span></a></li>' : '';
     if (/^(gti|transparency( index)?|performance( index)?)$/.test(q)) hidden += '<li role="option"><a href="' + base + 'gti.html"><strong>GTI</strong> Governance Transparency Index ' +
                  '<span class="s">unlisted</span></a></li>';
+    if (/^fpv$/.test(q)) hidden += '<li role="option"><a href="' + base + 'fpv.html"><strong>FPV</strong> Service Orchestrators and their Filecoin Pay volume ' +
+                 '<span class="s">unlisted</span></a></li>';
     var hits = index.filter(function (f) {
       if (/^\\d+$/.test(num) && (f.n === num.padStart(4, '0') || f.n.indexOf(num) === 0 || String(+f.n) === num)) return true;
       var t = (f.t + ' ' + (f.a || '')).toLowerCase();

@@ -619,6 +619,13 @@ def lifecycle_page(ctx):
     latest_live = max(live) if live else 0
     plan = next((p for p in sorted(ctx.get('planning') or [], key=lambda p: p['nv']) if p['nv'] > latest_live), None)
     candidates = {r['fip']: r for r in (plan['scope'] if plan else []) if r['fip']}
+    plan_lock = sp.locked(plan['nv']) if plan else None
+
+    def plan_note(n):
+        r = candidates[n]
+        if plan_lock and editors.in_scope(r):
+            return f'In NV{plan["nv"]} {esc(plan_lock[1])} scope'
+        return f'NV{plan["nv"]} candidate ({READY_SHORT[r["readiness"]].lower()})'
 
     by_status = {}
     for n, f in fips.items():
@@ -685,14 +692,12 @@ def lifecycle_page(ctx):
             x = shipped[n]
             return f'Shipped in NV{x["number"]} {esc(x["name"])}'
         if n in candidates:
-            r = candidates[n]
-            return f'NV{plan["nv"]} candidate ({READY_SHORT[r["readiness"]].lower()})'
+            return plan_note(n)
         return ''
 
     def draft_note(n):
         if n in candidates:
-            r = candidates[n]
-            return f'NV{plan["nv"]} candidate ({READY_SHORT[r["readiness"]].lower()})'
+            return plan_note(n)
         return ''
 
     lc_end = {w['number']: w for w in ctx['open_lc']}
@@ -710,7 +715,7 @@ def lifecycle_page(ctx):
     board = (f'<section class="card"><div class="card-head"><h2>Where open FIPs are now</h2>'
              '<span class="hint">Every FIP in Draft, Last Call or Accepted, newest first.</span></div>'
              f'<div class="card-body"><div class="board">{"".join(col_html)}</div>'
-             f'{"<p class=note>Upgrade candidates come from the NV" + str(plan["nv"]) + " planning discussion.</p>" if plan else ""}</div></section>')
+             f'{"<p class=note>Upgrade " + ("scope" if plan_lock else "candidates") + " come" + ("s" if plan_lock else "") + " from the NV" + str(plan["nv"]) + " planning discussion.</p>" if plan else ""}</div></section>')
 
     # Stage guide
     guide_rows = []
@@ -863,7 +868,12 @@ def scope_tracker_html(p, ctx, now):
         days = (d.date() - now.date()).days
         return ('today' if days == 0 else f'in {days} day{"s" if days != 1 else ""}' if days > 0
                 else f'{-days} day{"s" if days != -1 else ""} ago')
-    if lock:
+    locked = sp.locked(p['nv'])
+    if locked:
+        lock_line = (f'<strong>Scope locked: {fmt_date(locked[0])}</strong> '
+                     f'(<a href="{esc(locked[2])}" target="_blank" rel="noopener">planning discussion</a>). '
+                     'Nothing else is in this upgrade.')
+    elif lock:
         lock_line = (f'<strong>Scope lock: {fmt_date(lock)}</strong> ({rel(lock)}{", " + esc(lock_where) if lock_where else ""}). '
                      'Anything in scope must be in Last Call by then.')
     else:
@@ -874,7 +884,8 @@ def scope_tracker_html(p, ctx, now):
     summary = (f'{on_track} of {len(rows)} on track'
                + (f' · {counts["risk"]} at risk' if counts.get('risk') else '')
                + (f' · {counts["missed"]} missed the lock' if counts.get('missed') else ''))
-    html = (f'<h3 class="sub-h">In scope: tracking to the scope lock</h3>'
+    heading = 'In scope (locked)' if locked else 'In scope: tracking to the scope lock'
+    html = (f'<h3 class="sub-h">{heading}</h3>'
             f'<p class="small" style="margin:4px 0 8px">{lock_line} {summary}.</p>'
             '<div class="table-scroll"><table class="data"><thead><tr><th>Track</th><th>In scope</th>'
             '<th>FIPs repo</th><th>What\'s needed</th></tr></thead><tbody>' + ''.join(body) + '</tbody></table></div>'
@@ -901,6 +912,7 @@ def scope_planning_card(ctx):
     sections = []
     for p in plans:
         tracker, tracked = scope_tracker_html(p, ctx, now)
+        locked = sp.locked(p['nv'])
         counts = {}
         for r in p['scope']:
             label = TRACK[tracked[id(r)]][1] if id(r) in tracked else READY_SHORT[r['readiness']]
@@ -929,7 +941,9 @@ def scope_planning_card(ctx):
                  + ''.join(rows) + '</tbody></table></div>') if rows else \
             '<p class="empty">No scope table in the planning discussion yet.</p>'
         if tracker and rows:
-            table = (f'<details class="more" style="margin-top:14px"><summary>All {len(rows)} candidates in the planning discussion</summary>'
+            what = (f'Summaries of the {len(rows)} items from the planning discussion' if locked
+                    else f'All {len(rows)} candidates in the planning discussion')
+            table = (f'<details class="more" style="margin-top:14px"><summary>{what}</summary>'
                      f'{table}</details>')
         table = tracker + table
         ms = ''.join(f'<li><span>{esc(m["name"])}</span><strong>{esc(m["date"])}</strong></li>' for m in p['milestones'])
@@ -938,15 +952,21 @@ def scope_planning_card(ctx):
         hits = ctx['planning_conv'].get(p['nv'], [])
         convo = upgrade_convo_html(hits, open_=False) if hits else ''
         sections.append(
-            f'<div class="up-card" id="plan-nv{p["nv"]}"><div class="up-head"><h3><span class="nv">NV{p["nv"]}</span>Scope planning</h3>'
-            f'<span class="pill waiting">Planning</span></div>'
-            f'<div class="up-dates"><span>{len(p["scope"])} candidates{": " + tally if tally else ""}</span>'
+            f'<div class="up-card" id="plan-nv{p["nv"]}"><div class="up-head"><h3><span class="nv">NV{p["nv"]}</span>'
+            f'{esc(locked[1]) + " scope" if locked else "Scope planning"}</h3>'
+            f'{"<span class=\"pill approved\">Scope locked</span>" if locked else "<span class=\"pill waiting\">Planning</span>"}</div>'
+            f'<div class="up-dates"><span>{len(p["scope"])} {"items" if locked else "candidates"}{": " + tally if tally else ""}</span>'
             f'<span>Updated {ago(p["updated"])}</span>'
             f'<span><a href="{esc(p["url"])}" target="_blank" rel="noopener">Planning discussion →</a></span></div>'
             f'{table}{ms_html}{naming}{convo}</div>')
+    if all(sp.locked(p['nv']) for p in plans):
+        hint = ('The next upgrade\'s locked scope, from the public planning discussion in core-devs. '
+                'Scope is set by Core Devs and the implementers.')
+    else:
+        hint = ('What\'s being considered for the next upgrade, from the public planning discussions in core-devs. '
+                'Candidates aren\'t commitments; scope is set by Core Devs and the implementers.')
     return (f'<section class="card" id="scope"><div class="card-head"><h2>Scope planning</h2>'
-            '<span class="hint">What\'s being considered for the next upgrade, from the public planning discussions in core-devs. '
-            'Candidates aren\'t commitments; scope is set by Core Devs and the implementers.</span></div>'
+            f'<span class="hint">{esc(hint)}</span></div>'
             f'<div class="card-body"><div class="up-list">{"".join(sections)}</div>'
             '<p class="note">Size: S under 2 engineer-weeks, M 2–4, L over 4.</p></div></section>')
 

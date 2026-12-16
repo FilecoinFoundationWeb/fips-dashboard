@@ -23,7 +23,9 @@ import zlib
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 
+import editors
 import extras
+import scope_planning as sp
 import fip_utils as u
 import og_cards
 from fip_utils import html_escape as esc
@@ -194,6 +196,11 @@ def fip_page_html(n, ctx, prev_n, next_n):
     else:
         for p in ctx.get('planning') or []:
             row = next((r for r in p['scope'] if r.get('fip') == n), None)
+            lk = sp.locked(p['nv'])
+            if row and lk and editors.in_scope(row):
+                up_html = (f'In scope for <a href="{B}network-upgrades.html#plan-nv{p["nv"]}">NV{p["nv"]} {esc(lk[1])}</a> '
+                           f'(scope locked {fmt(lk[0])}). No mainnet date yet.')
+                break
             if row:
                 up_html = (f'Candidate for <a href="{B}network-upgrades.html#plan-nv{p["nv"]}">NV{p["nv"]}</a> '
                            f'({esc(READY.get(row["readiness"], "in planning"))}). Candidates aren\'t commitments.')
@@ -409,7 +416,13 @@ def this_week_card(ctx, base=''):
     else:
         live = [x['number'] for x in ctx['upgrades'] if x['mainnet'] and x['mainnet'] <= now and isinstance(x['number'], int)]
         plan = next((p for p in sorted(ctx.get('planning') or [], key=lambda p: p['nv']) if p['nv'] > max(live or [0])), None)
-        if plan:
+        lk = sp.locked(plan['nv']) if plan else None
+        if lk:
+            n_in = sum(1 for r in plan['scope'] if editors.in_scope(r))
+            up_body = (f'<div class="big">NV{plan["nv"]} {esc(lk[1])}: scope locked</div>'
+                       f'<div class="small">{n_in} FIP{"s" if n_in != 1 else ""} in scope, no mainnet date yet.</div>'
+                       f'<div class="small" style="margin-top:6px"><a href="{base}network-upgrades.html#plan-nv{plan["nv"]}">See the scope →</a></div>')
+        elif plan:
             up_body = (f'<div class="big">NV{plan["nv"]} in planning</div>'
                        f'<div class="small">{len(plan["scope"])} candidates, no date set yet.</div>'
                        f'<div class="small" style="margin-top:6px"><a href="{base}network-upgrades.html#plan-nv{plan["nv"]}">See the candidates →</a></div>')

@@ -275,6 +275,9 @@ def collect(hours):
                  for r in (d['plan'] or {}).get('scope', []) if r['readiness'] == 'ready']
     d['nv'] = nv
     d['target'] = cfg.get('target') if cfg.get('upgrade') == nv else None
+    import scope_planning as sp
+    lk = sp.locked(nv) if nv else None
+    d['locked'] = lk[0].strftime('%b %-d') if lk else None
     for it in items:
         it.setdefault('prs', [])
         it.setdefault('discussions', [])
@@ -354,7 +357,8 @@ def summarize(d):
 
     bullets = []
     if items:
-        bullets.append(f'<strong>{nv}{esc(target)}:</strong> {len(items)} items in realistic scope: {esc(pipeline)}. '
+        where = f'scope locked {d["locked"]}' if d.get('locked') else 'realistic scope'
+        bullets.append(f'<strong>{nv}{esc(target)}:</strong> {len(items)} items in {where}: {esc(pipeline)}. '
                        + ('None accepted yet.' if not accepted else f'{accepted} accepted.'))
     else:
         bullets.append(f'<strong>{nv}{esc(target)}:</strong> no realistic scope set yet.')

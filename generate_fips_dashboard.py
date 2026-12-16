@@ -11,6 +11,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 import fip_utils as u
+import scope_planning as sp
 from fip_utils import html_escape as esc
 from theme import page
 
@@ -61,7 +62,8 @@ def plan_flags(num, flags, compact=False):
     for f in (flags or {}).get(num, []):
         tip = (f'In the active upgrade planning (NV{f["nv"]})'
                + (f': {f["label"]}' if f['label'] else '') + f'. Row: {f["name"]}')
-        text = f'NV{f["nv"]}' if compact else f'NV{f["nv"]} {PLAN_SHORT[f["readiness"]]}'
+        short = 'scope' if f['readiness'] == 'ready' and sp.locked(f['nv']) else PLAN_SHORT[f['readiness']]
+        text = f'NV{f["nv"]}' if compact else f'NV{f["nv"]} {short}'
         out.append(f'<a class="pill nv-flag {PLAN_CLASS.get(f["readiness"], "")}" '
                    f'href="network-upgrades.html#plan-nv{f["nv"]}" title="{esc(tip)}">{esc(text)}</a>')
     return (' ' + ' '.join(out)) if out else ''

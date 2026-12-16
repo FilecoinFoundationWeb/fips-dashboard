@@ -2,7 +2,7 @@ name: Update Governance Hub
 
 on:
   schedule:
-    - cron: '0 */6 * * *'  # Every 6 hours
+    - cron: '0 * * * *'  # Every hour
   workflow_dispatch:  # Manual trigger
   push:
     branches:
@@ -16,6 +16,12 @@ on:
       - 'calendar.ics'
       - 'data.json'
       - 'og/**'
+
+# One run at a time: a run that starts while another is going waits for it,
+# so two runs never race to push to master.
+concurrency:
+  group: update-dashboard
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -74,9 +80,14 @@ jobs:
           git add gti.html
           # Unlisted Service Orchestrators / Filecoin Pay volume page (reached by typing "fpv" in the search box)
           git add fpv.html
+          # Unlisted epoch calculator (reached by typing "epoch" in the search box)
+          git add epoch.html
           if [ -d og ]; then git add -A og; fi
           if ! git diff --staged --quiet; then
             git commit -m "Auto-update dashboard $(date +'%Y-%m-%d %H:%M:%S')"
+            # If master moved while this run was building (a merge), replay on top
+            # of it; generated files are rebuilt on the next run either way.
+            git pull --rebase -X theirs origin master || { git rebase --abort; echo "Could not rebase; the next run will publish"; exit 0; }
             git push
           else
             echo "No changes to commit"

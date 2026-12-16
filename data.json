@@ -1,6 +1,6 @@
 {
  "about": "Filecoin FIPs and network upgrades from the public records in filecoin-project/FIPs and filecoin-project/core-devs, plus FRCs (standards that share the FIP numbering). Unofficial; the repos are the authority. \"mentions\" lists groups the FIP text mentions, not an impact assessment.",
- "generated_at": "2026-12-15T15:12:35Z",
+ "generated_at": "2026-12-16T05:47:28Z",
  "site": "https://filecoinfoundationweb.github.io/fips-dashboard/",
  "fips": [
   {
@@ -4054,8 +4054,8 @@
   {
    "number": "0124",
    "title": "Disable creation of payment channel actors",
-   "status": "Last Call",
-   "file_status": "Last Call",
+   "status": "Accepted",
+   "file_status": "Accepted",
    "type": "Technical",
    "category": "Core",
    "authors": "Rod Vagg (@rvagg), Mayank (@LexLuthr), Steve Loeppky (@BigLep)",
@@ -4063,7 +4063,7 @@
    "discussions": [
     "https://github.com/filecoin-project/FIPs/discussions/1290"
    ],
-   "status_since": "2026-12-01T15:38:23Z",
+   "status_since": "2026-12-15T16:51:59Z",
    "history": [
     {
      "status": "Draft",
@@ -4074,13 +4074,14 @@
      "status": "Last Call",
      "since": "2026-12-01T15:38:23Z",
      "commit": "33d1d879afb50c67433bdf812c0a2b79b5593209"
+    },
+    {
+     "status": "Accepted",
+     "since": "2026-12-15T16:51:59Z",
+     "commit": "0f3ef74e69714824d9abc3fc026a7dd560e59710"
     }
    ],
-   "last_call": {
-    "start": "2026-12-01T15:38:23Z",
-    "end": "2026-12-15T15:38:23Z",
-    "estimated_end": true
-   },
+   "last_call": null,
    "network_upgrade": null,
    "mentions": [
     "Smart contract developers"
